@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>BillEase — Transaction History</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#060D1F;font-family:'Plus Jakarta Sans',sans-serif;color:white;padding-top:70px;padding-bottom:40px;min-height:100vh;}
+
+/* Desktop-first layout */
+nav.topnav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(6,13,31,0.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  padding:12px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.nav-logo-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#1B5EED,#082478);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.nav-logo-text{font-family:'Sora',sans-serif;font-size:22px;font-weight:900;color:white;}
+.nav-logo-text span{color:#60A5FA;}
+.wallet-chip{background:rgba(27,94,237,0.2);border:1.5px solid rgba(27,94,237,0.4);border-radius:100px;padding:8px 18px;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:#93C5FD;display:flex;align-items:center;gap:8px;cursor:default;}
+
+.container{
+  max-width:1200px;
+  width:90%;
+  margin:0 auto;
+  padding:24px 0 40px;
+}
+
+.top-blue{
+  background:linear-gradient(135deg,#1B5EED,#082478);
+  border-radius:28px;
+  padding:24px 32px;
+  margin-bottom:32px;
+}
+.top-blue > div:first-child{
+  font-size:26px;
+  font-weight:900;
+  margin-bottom:20px;
+}
+.summary-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.sum-card{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;
+  padding:16px;
+  text-align:center;
+}
+.sum-val{
+  font-family:'Sora',sans-serif;
+  font-size:24px;
+  font-weight:900;
+  color:white;
+}
+.sum-label{
+  font-size:13px;
+  color:rgba(255,255,255,0.5);
+  margin-top:5px;
+}
+
+.filter-row{
+  background:rgba(255,255,255,0.05);
+  border-radius:60px;
+  padding:6px;
+  display:flex;
+  gap:8px;
+  margin-bottom:24px;
+  max-width:500px;
+}
+.filter-tab{
+  flex:1;
+  text-align:center;
+  padding:10px 0;
+  border-radius:40px;
+  font-family:'Sora',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:rgba(255,255,255,0.5);
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.filter-tab.active{
+  background:linear-gradient(135deg,#1B5EED,#1040C1);
+  color:white;
+  box-shadow:0 4px 12px rgba(27,94,237,0.3);
+}
+
+.search-wrap{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:60px;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:32px;
+  max-width:500px;
+}
+.search-input{
+  flex:1;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:white;
+  font-size:15px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.search-input::placeholder{color:rgba(255,255,255,0.4);}
+
+.date-label{
+  font-family:'Sora',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:#60A5FA;
+  letter-spacing:0.5px;
+  margin:24px 0 12px;
+}
+
+.txn-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px;
+  padding:18px 24px;
+  margin-bottom:12px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.txn-card:hover{
+  background:rgba(255,255,255,0.07);
+  border-color:rgba(27,94,237,0.3);
+  transform:translateY(-2px);
+}
+.txn-row{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.txn-info{flex:1;}
+.txn-name{
+  font-family:'Sora',sans-serif;
+  font-size:16px;
+  font-weight:800;
+  color:white;
+}
+.txn-detail{
+  font-size:13px;
+  color:rgba(255,255,255,0.5);
+  margin-top:4px;
+}
+.txn-right{text-align:right;}
+.txn-amount{
+  font-family:'Sora',sans-serif;
+  font-size:18px;
+  font-weight:900;
+}
+.credit{color:#4ADE80;}
+.debit{color:#F87171;}
+.txn-time{
+  font-size:12px;
+  color:rgba(255,255,255,0.4);
+  margin-top:4px;
+}
+.status-pill{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:100px;
+  font-size:11px;
+  font-weight:700;
+  margin-top:8px;
+}
+.status-success{background:rgba(74,222,128,0.15);color:#4ADE80;}
+.status-failed{background:rgba(248,113,113,0.15);color:#F87171;}
+.status-pending{background:rgba(245,158,11,0.15);color:#FCD34D;}
+
+.empty-state{
+  text-align:center;
+  padding:80px 20px;
+}
+.empty-state div:first-child{font-size:80px;}
+.empty-state div:nth-child(2){
+  font-family:'Sora',sans-serif;
+  font-size:20px;
+  font-weight:700;
+  color:rgba(255,255,255,0.4);
+  margin-top:20px;
+}
+.empty-state div:last-child{
+  font-size:14px;
+  color:rgba(255,255,255,0.3);
+  margin-top:12px;
+}
+
+/* Modal (full desktop) */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(12px);
+  z-index:3000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.modal-overlay.show{display:flex;}
+.modal-box{
+  background:#0F172A;
+  border-radius:32px;
+  padding:32px;
+  width:90%;
+  max-width:520px;
+  border:1px solid rgba(255,255,255,0.1);
+  animation:slideUp 0.25s ease;
+}
+@keyframes slideUp{
+  from{transform:translateY(20px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+.modal-handle{display:none;}
+.detail-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.detail-key{font-size:13px;color:rgba(255,255,255,0.5);}
+.detail-val{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:white;text-align:right;max-width:65%;}
+.modal-close-btn{
+  width:100%;
+  padding:14px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#1B5EED,#1040C1);
+  color:white;
+  border:none;
+  font-family:'Sora',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:24px;
+}
+
+/* Desktop navigation - not fixed, inline */
+.bottom-nav{
+  background:rgba(255,255,255,0.02);
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding:16px 32px;
+  display:flex;
+  justify-content:center;
+  gap:48px;
+  margin-top:60px;
+  position:relative;
+}
+.nav-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  cursor:pointer;
+  padding:8px 16px;
+  border-radius:40px;
+  transition:background 0.2s;
+}
+.nav-item:hover{background:rgba(255,255,255,0.05);}
+.nav-label{
+  font-family:'Sora',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  color:rgba(255,255,255,0.5);
+}
+.nav-item.active .nav-label{color:#60A5FA;}
+.nav-dot{width:5px;height:5px;border-radius:50%;background:#1B5EED;margin-top:2px;}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  body{padding-top:60px;padding-bottom:70px;}
+  .container{width:95%;padding:16px 0;}
+  .top-blue{padding:20px;}
+  .top-blue > div:first-child{font-size:20px;}
+  .sum-val{font-size:18px;}
+  .sum-label{font-size:11px;}
+  .filter-row{max-width:100%;}
+  .search-wrap{max-width:100%;}
+  .txn-card{padding:14px;}
+  .txn-name{font-size:14px;}
+  .txn-detail{font-size:11px;}
+  .txn-amount{font-size:16px;}
+  .bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:rgba(6,13,31,0.98);
+    backdrop-filter:blur(20px);
+    padding:8px 0 16px;
+    gap:0;
+    margin-top:0;
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+  .nav-item{padding:6px 0;flex:1;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-logo" onclick="window.location.href='index.html'">
+    <div class="nav-logo-icon">⚡</div>
+    <div class="nav-logo-text">Bill<span>Ease</span></div>
+  </div>
+  <div class="wallet-chip" id="walletChip">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="#93C5FD" stroke-width="2"/><path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2Z" stroke="#93C5FD" stroke-width="2"/><circle cx="16" cy="14" r="2" fill="#93C5FD"/></svg>
+    <span id="walletBalance">₹0.00</span>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="top-blue">
+    <div>Transaction History</div>
+    <div class="summary-row">
+      <div class="sum-card"><div class="sum-val" id="s1">₹0</div><div class="sum-label">Recharged</div></div>
+      <div class="sum-card"><div class="sum-val" id="s2">₹0</div><div class="sum-label">Earned</div></div>
+      <div class="sum-card"><div class="sum-val" id="s3">₹0</div><div class="sum-label">Withdrawn</div></div>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <div class="filter-tab active" data-filter="all">All</div>
+    <div class="filter-tab" data-filter="recharge">Recharge</div>
+    <div class="filter-tab" data-filter="cashback">Cashback</div>
+    <div class="filter-tab" data-filter="withdraw">Withdraw</div>
+  </div>
+
+  <div class="search-wrap">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" class="search-input" id="searchInput" placeholder="Search operator, amount..." oninput="render()">
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<!-- Desktop-friendly bottom navigation (inline on desktop, fixed on mobile) -->
+<nav class="bottom-nav">
+  <div class="nav-item" onclick="window.location.href='index.html'">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="rgba(255,255,255,0.6)" stroke-width="2"/></svg>
+    <span class="nav-label">Home</span>
+  </div>
+  <div class="nav-item" onclick="window.location.href='recharge.html'">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3" stroke="rgba(255,255,255,0.6)" stroke-width="2"/></svg>
+    <span class="nav-label">Recharge</span>
+  </div>
+  <div class="nav-item" onclick="window.location.href='earn.html'">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" stroke="rgba(255,255,255,0.6)" stroke-width="2"/></svg>
+    <span class="nav-label">Earn</span>
+  </div>
+  <div class="nav-item active">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#60A5FA" stroke-width="2"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="#60A5FA" stroke-width="2"/></svg>
+    <span class="nav-label" style="color:#60A5FA;">History</span>
+    <div class="nav-dot"></div>
+  </div>
+  <div class="nav-item" onclick="window.location.href='profile.html'">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="rgba(255,255,255,0.6)" stroke-width="2"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7" stroke="rgba(255,255,255,0.6)" stroke-width="2"/></svg>
+    <span class="nav-label">Profile</span>
+  </div>
+</nav>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div id="modalBody"></div>
+    <button class="modal-close-btn" onclick="document.getElementById('modal').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<script>
+// ======================== USER-SPECIFIC DATA MANAGEMENT ========================
+// Get or create user ID
+let userId = localStorage.getItem('billease_user_id');
+if (!userId) {
+  userId = 'user_' + Math.random().toString(36).substring(2, 10);
+  localStorage.setItem('billease_user_id', userId);
+}
+
+const TX_STORAGE_KEY = `billease_tx_${userId}`;
+let userTransactions = [];
+
+function loadTransactions() {
+  const stored = localStorage.getItem(TX_STORAGE_KEY);
+  if (stored) {
+    try {
+      userTransactions = JSON.parse(stored);
+      userTransactions.forEach(t => {
+        if (typeof t.date === 'string') t.date = new Date(t.date);
+      });
+    } catch(e) { userTransactions = []; }
+  } else {
+    userTransactions = [];
+    saveTransactions();
+  }
+}
+
+function saveTransactions() {
+  const toStore = userTransactions.map(t => ({ ...t, date: t.date instanceof Date ? t.date.toISOString() : t.date }));
+  localStorage.setItem(TX_STORAGE_KEY, JSON.stringify(toStore));
+}
+
+// Helper for external calls
+window.addTransaction = function(newTx) {
+  newTx.id = newTx.id || 'tx_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+  if (!newTx.date) newTx.date = new Date();
+  userTransactions.push(newTx);
+  saveTransactions();
+  render();
+  updateWalletBalance();
+};
+
+function updateWalletBalance() {
+  let earned = 0, withdrawn = 0;
+  userTransactions.forEach(t => {
+    if (t.type === 'cashback') earned += t.amount;
+    else if (t.type === 'withdraw') withdrawn += t.amount;
+  });
+  const balance = earned - withdrawn;
+  document.getElementById('walletBalance').innerText = `₹${balance.toFixed(2)}`;
+}
+
+// ======================== RENDERING LOGIC ========================
+const LOGOS = {
+  Airtel: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect width="80" height="80" rx="14" fill="#ED1C24"/><path d="M40 18 C29 18 20 27 20 38 C20 44 23 49 28 53 L32 44 C30 41 29 39 29 36 C29 30 34 25 40 25 C46 25 51 30 51 36 C51 39 50 41 48 44 L52 53 C57 49 60 44 60 38 C60 27 51 18 40 18Z" fill="white"/><path d="M34 55 C36 47 38 43 40 43 C42 43 44 47 46 55" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>`,
+  Jio: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><linearGradient id="jioG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0057A8"/><stop offset="100%" stop-color="#003087"/></linearGradient></defs><rect width="80" height="80" rx="14" fill="url(#jioG)"/><text x="40" y="46" font-family="'Arial Black',Arial,sans-serif" font-size="26" font-weight="900" fill="white" text-anchor="middle">jio</text><rect x="16" y="52" width="48" height="3.5" rx="1.75" fill="#00C2FF"/></svg>`,
+  Vi: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><linearGradient id="viG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E40580"/><stop offset="100%" stop-color="#5C2483"/></linearGradient></defs><rect width="80" height="80" rx="14" fill="url(#viG)"/><text x="40" y="53" font-family="'Arial Black',Arial,sans-serif" font-size="34" font-weight="900" fill="white" text-anchor="middle">Vi</text></svg>`,
+  BSNL: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect width="80" height="80" rx="14" fill="#009A44"/><circle cx="40" cy="30" r="17" fill="none" stroke="white" stroke-width="4"/><circle cx="40" cy="30" r="9" fill="none" stroke="white" stroke-width="3"/><circle cx="40" cy="30" r="3" fill="white"/><text x="40" y="66" font-family="Arial,sans-serif" font-size="12" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1">BSNL</text></svg>`
+};
+
+const TYPE_CONFIG = {
+  cashback: { e:'⚡', bg:'rgba(27,94,237,0.2)',  bd:'rgba(27,94,237,0.5)' },
+  scratch:  { e:'🎁', bg:'rgba(245,158,11,0.2)', bd:'rgba(245,158,11,0.5)' },
+  ad:       { e:'🎬', bg:'rgba(124,58,237,0.2)', bd:'rgba(124,58,237,0.5)' },
+  referral: { e:'👥', bg:'rgba(16,185,129,0.2)', bd:'rgba(16,185,129,0.5)' },
+  task:     { e:'✅', bg:'rgba(16,185,129,0.2)', bd:'rgba(16,185,129,0.5)' },
+  checkin:  { e:'📅', bg:'rgba(59,130,246,0.2)', bd:'rgba(59,130,246,0.5)' },
+  withdraw: { e:'💸', bg:'rgba(248,113,113,0.15)',bd:'rgba(248,113,113,0.4)'},
+  default:  { e:'💰', bg:'rgba(255,255,255,0.08)',bd:'rgba(255,255,255,0.2)'},
+};
+
+function getTypeConf(t) {
+  if (t.type === 'withdraw') return TYPE_CONFIG.withdraw;
+  if (t.type === 'cashback') {
+    const s = t.source || '';
+    if (s.includes('Scratch')) return TYPE_CONFIG.scratch;
+    if (s.includes('Ad')) return TYPE_CONFIG.ad;
+    if (s.includes('Referral')) return TYPE_CONFIG.referral;
+    if (s.includes('Task')||s.includes('First')||s.includes('Bonus')) return TYPE_CONFIG.task;
+    if (s.includes('Check')) return TYPE_CONFIG.checkin;
+    return TYPE_CONFIG.cashback;
+  }
+  return TYPE_CONFIG.default;
+}
+
+function logoHTML(t, sz=52) {
+  const r = Math.round(sz*0.24);
+  if (t.type === 'recharge' && LOGOS[t.operator]) {
+    return `<div style="width:${sz}px;height:${sz}px;border-radius:${r}px;overflow:hidden;flex-shrink:0;">${LOGOS[t.operator]}</div>`;
+  }
+  const c = getTypeConf(t);
+  return `<div style="width:${sz}px;height:${sz}px;border-radius:${r}px;background:${c.bg};border:1.5px solid ${c.bd};display:flex;align-items:center;justify-content:center;font-size:${Math.round(sz*0.46)}px;flex-shrink:0;">${c.e}</div>`;
+}
+
+let currentFilter = 'all';
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+  if (el) el.classList.add('active');
+  render();
+}
+
+function formatDateHeader(ds) {
+  const today = new Date().toDateString();
+  const yesterday = new Date(Date.now() - 864e5).toDateString();
+  const d = new Date(ds).toDateString();
+  if (d === today) return 'TODAY';
+  if (d === yesterday) return 'YESTERDAY';
+  return new Date(ds).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function render() {
+  const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+  let filtered = userTransactions.filter(t => {
+    if (currentFilter === 'recharge' && t.type !== 'recharge') return false;
+    if (currentFilter === 'cashback' && t.type !== 'cashback') return false;
+    if (currentFilter === 'withdraw' && t.type !== 'withdraw') return false;
+    if (searchTerm) {
+      const haystack = [t.operator, t.number, t.plan, t.source, t.description, ''+t.amount].join(' ').toLowerCase();
+      return haystack.includes(searchTerm);
+    }
+    return true;
+  });
+
+  const groups = {};
+  filtered.forEach(t => {
+    const key = new Date(t.date).toDateString();
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(t);
+  });
+  const sortedDays = Object.keys(groups).sort((a,b) => new Date(b) - new Date(a));
+
+  const listDiv = document.getElementById('list');
+  if (!sortedDays.length) {
+    listDiv.innerHTML = `<div class="empty-state"><div>📭</div><div>No transactions yet</div><div>Your recharge & cashback history will appear here</div></div>`;
+  } else {
+    let html = '';
+    sortedDays.forEach(day => {
+      html += `<div class="date-label">${formatDateHeader(day)}</div>`;
+      groups[day].forEach(t => {
+        const deb = t.type === 'recharge' || t.type === 'withdraw';
+        const name = t.type === 'recharge' ? `${t.operator} Recharge` : (t.source || 'Transaction');
+        const detail = t.type === 'recharge' ? `${t.number} · ${t.plan}` : (t.description || '');
+        const time = new Date(t.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const statusClass = t.status === 'failed' ? 'status-failed' : (t.status === 'pending' ? 'status-pending' : 'status-success');
+        const statusText = t.status === 'failed' ? '❌ Failed' : (t.status === 'pending' ? '⏳ Pending' : '✅ Success');
+        html += `<div class="txn-card" onclick="detail('${t.id}')">
+          <div class="txn-row">
+            ${logoHTML(t,52)}
+            <div class="txn-info">
+              <div class="txn-name">${escapeHtml(name)}</div>
+              <div class="txn-detail">${escapeHtml(detail)}</div>
+            </div>
+            <div class="txn-right">
+              <div class="txn-amount ${deb ? 'debit' : 'credit'}">${deb ? '-' : '+'}₹${Math.abs(t.amount).toFixed(2)}</div>
+              <div class="txn-time">${time}</div>
+            </div>
+          </div>
+          <div><span class="status-pill ${statusClass}">${statusText}</span></div>
+        </div>`;
+      });
+    });
+    listDiv.innerHTML = html;
+  }
+
+  // Update summary
+  let totalRecharged = 0, totalEarned = 0, totalWithdrawn = 0;
+  userTransactions.forEach(t => {
+    if (t.type === 'recharge' && t.status !== 'failed') totalRecharged += t.amount;
+    else if (t.type === 'cashback') totalEarned += t.amount;
+    else if (t.type === 'withdraw') totalWithdrawn += t.amount;
+  });
+  document.getElementById('s1').innerText = `₹${totalRecharged}`;
+  document.getElementById('s2').innerText = `₹${totalEarned.toFixed(2)}`;
+  document.getElementById('s3').innerText = `₹${totalWithdrawn}`;
+  updateWalletBalance();
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/[&<>]/g, function(m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    return m;
+  });
+}
+
+function detail(id) {
+  const t = userTransactions.find(x => x.id === id);
+  if (!t) return;
+  const deb = t.type === 'recharge' || t.type === 'withdraw';
+  const sl = t.status === 'failed' ? '❌ Failed' : (t.status === 'pending' ? '⏳ Pending' : '✅ Success');
+  let rows = '';
+  if (t.type === 'recharge') {
+    rows = `
+      <div class="detail-row"><span class="detail-key">Operator</span><span class="detail-val">${t.operator}</span></div>
+      <div class="detail-row"><span class="detail-key">Number</span><span class="detail-val">+91 ${t.number}</span></div>
+      <div class="detail-row"><span class="detail-key">Plan</span><span class="detail-val">${t.plan}</span></div>
+      <div class="detail-row"><span class="detail-key">Amount Paid</span><span class="detail-val" style="color:#F87171">-₹${t.amount}</span></div>
+      <div class="detail-row"><span class="detail-key">Cashback</span><span class="detail-val" style="color:#4ADE80">+₹${t.cashback}</span></div>
+      <div class="detail-row"><span class="detail-key">Status</span><span class="detail-val">${sl}</span></div>
+      <div class="detail-row"><span class="detail-key">Date & Time</span><span class="detail-val">${new Date(t.date).toLocaleString('en-IN')}</span></div>
+      <div class="detail-row"><span class="detail-key">TXN ID</span><span class="detail-val" style="font-size:11px;">${t.id.toUpperCase()}</span></div>`;
+  } else {
+    rows = `
+      <div class="detail-row"><span class="detail-key">Type</span><span class="detail-val">${t.source || t.type}</span></div>
+      <div class="detail-row"><span class="detail-key">Amount</span><span class="detail-val" style="color:${deb?'#F87171':'#4ADE80'}">${deb?'-':'+'}₹${Math.abs(t.amount).toFixed(2)}</span></div>
+      <div class="detail-row"><span class="detail-key">Details</span><span class="detail-val">${t.description || '—'}</span></div>
+      <div class="detail-row"><span class="detail-key">Status</span><span class="detail-val">${sl}</span></div>
+      <div class="detail-row"><span class="detail-key">Date & Time</span><span class="detail-val">${new Date(t.date).toLocaleString('en-IN')}</span></div>
+      <div class="detail-row"><span class="detail-key">TXN ID</span><span class="detail-val" style="font-size:11px;">${t.id.toUpperCase()}</span></div>`;
+  }
+  document.getElementById('modalBody').innerHTML = `
+    <div style="display:flex;justify-content:center;margin-bottom:20px">${logoHTML(t,70)}</div>
+    <div style="font-family:'Sora',sans-serif;font-size:20px;font-weight:900;color:white;text-align:center;margin-bottom:20px">${t.type==='recharge'?t.operator+' Recharge':(t.source||'Transaction')}</div>
+    ${rows}`;
+  document.getElementById('modal').classList.add('show');
+}
+
+// ======================== INIT ========================
+loadTransactions();
+render();
+
+document.querySelectorAll('.filter-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    setFilter(this.getAttribute('data-filter'), this);
+  });
+});
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('show');
+});
+</script>
+</body>
+</html>

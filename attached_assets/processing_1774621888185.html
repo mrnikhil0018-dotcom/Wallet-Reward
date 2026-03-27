@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BillEase — Processing</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1159073302707788" crossorigin="anonymous"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body { margin:0; padding:0; box-sizing:border-box; min-height:100vh; font-family:'Plus Jakarta Sans',sans-serif; background:#060D1F; }
+
+.status{padding:14px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.status-time{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:white}
+
+/* Top section */
+.top-section{display:flex;flex-direction:column;align-items:center;padding:32px 24px 24px}
+
+/* Animated logo */
+.logo-ring{width:110px;height:110px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.ring1{position:absolute;width:110px;height:110px;border-radius:50%;border:2px solid rgba(27,94,237,0.2);animation:ring-pulse 20s ease-in-out infinite}
+.ring2{position:absolute;width:88px;height:88px;border-radius:50%;border:2px solid rgba(27,94,237,0.35);animation:ring-pulse 8s ease-in-out infinite 0.15s}
+.ring3{position:absolute;width:68px;height:68px;border-radius:50%;border:2px solid rgba(27,94,237,0.5);animation:ring-pulse 10s ease-in-out infinite 0.15s}
+.logo-center{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#1B5EED,#082478);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(27,94,237,0.6);z-index:1;animation:glow 2s ease-in-out infinite}
+@keyframes ring-pulse{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.08);opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(27,94,237,0.5)}50%{box-shadow:0 0 40px rgba(27,94,237,0.9),0 0 60px rgba(27,94,237,0.3)}}
+
+.processing-title{font-family:'Sora',sans-serif;font-size:22px;font-weight:900;color:white;margin-bottom:6px}
+.processing-sub{font-size:12px;color:rgba(255,255,255,0.45);font-weight:600;letter-spacing:0.3px}
+
+/* Progress bar */
+.progress-wrap{width:100%;padding:0 32px;margin-top:28px}
+.progress-bar-bg{background:rgba(255,255,255,0.08);border-radius:100px;height:6px;overflow:hidden;margin-bottom:10px}
+.progress-bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#1B5EED,#3B82F6);animation:progress-fill 20s ease-in-out forwards}
+@keyframes progress-fill{0%{width:0%}30%{width:35%}60%{width:65%}85%{width:88%}100%{width:100%}}
+.progress-text{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.5);text-align:center;animation:step-change 20s steps(4) forwards}
+
+/* Steps */
+.steps-wrap{padding:0 28px;width:100%;margin-top:20px}
+.step-item{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.step-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Sora',sans-serif;font-size:11px;font-weight:800}
+.step-circle.done{background:#10B981;box-shadow:0 0 12px rgba(16,185,129,0.4)}
+.step-circle.active{background:linear-gradient(135deg,#1B5EED,#3B82F6);box-shadow:0 0 12px rgba(27,94,237,0.5);animation:spin-border 10s linear infinite}
+.step-circle.pending{background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.1)}
+@keyframes spin-border{0%{box-shadow:0 0 0 2px rgba(27,94,237,0.3)}50%{box-shadow:0 0 0 4px rgba(27,94,237,0.6)}100%{box-shadow:0 0 0 2px rgba(27,94,237,0.3)}}
+.step-label{font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:600}
+.step-label.done{color:rgba(255,255,255,0.9)}
+.step-label.active{color:white;font-weight:800}
+.step-label.pending{color:rgba(255,255,255,0.25)}
+.step-time{margin-left:auto;font-family:'Sora',sans-serif;font-size:10px;font-weight:700;color:#10B981}
+
+/* Order info */
+.order-info{margin:0 18px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.op-pill{background:white;border-radius:7px;padding:3px 10px;font-family:'Sora',sans-serif;font-size:11px;font-weight:900;color:#ED1C24;display:inline-block;margin-bottom:10px}
+.order-row{display:flex;justify-content:space-between;margin-bottom:8px}
+.order-label{font-size:11px;color:rgba(255,255,255,0.55);font-weight:600}
+.order-value{font-family:'Sora',sans-serif;font-size:12px;font-weight:800;color:white}
+.benefits-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.benefit-chip{background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:100px;padding:3px 10px;font-size:10px;font-weight:600;color:#4ADE80}
+
+/* Video Ad */
+.ad-section{margin:14px 18px 0;flex:1}
+.ad-label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ad-label{font-family:'Sora',sans-serif;font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);letter-spacing:0.5px}
+.skip-btn{font-family:'Sora',sans-serif;font-size:10px;font-weight:700;color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.08);border-radius:100px;padding:3px 10px;cursor:pointer;transition:all 0.10s}
+.skip-btn.skippable{color:#93C5FD;background:rgba(27,94,237,0.2);cursor:pointer}
+.skip-btn.skippable:hover{background:rgba(27,94,237,0.3);}
+
+.video-ad{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:10px;height:160px;position:relative;overflow:hidden}
+.video-shimmer{position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.03),transparent);animation:shimmer 2s infinite}
+@keyframes shimmer{0%{left:-100%}100%{left:100%}}
+.play-btn{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center}
+.ad-earn-text{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.4);text-align:center}
+.ad-timer{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.5);border-radius:100px;padding:3px 10px;font-family:'Sora',sans-serif;font-size:10px;font-weight:700;color:rgba(255,255,255,0.6)}
+
+/* Next button */
+.next-btn-container{
+  margin:20px 18px 30px;
+  text-align:center;
+}
+.next-btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#1B5EED,#1040C1);
+  font-family:'Sora',sans-serif;
+  font-size:16px;
+  font-weight:800;
+  color:white;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 8px 20px rgba(27,94,237,0.4);
+  transition:all 0.2s;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(10px);
+}
+.next-btn.show{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+.next-btn:active{transform:scale(0.98);}
+</style>
+</head>
+<body>
+<nav style="position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(6,13,31,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.07);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;">
+  <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+    <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#1B5EED,#082478);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(27,94,237,0.5);">⚡</div>
+    <span style="font-family:Sora,sans-serif;font-size:18px;font-weight:900;color:white;">Bill<span style="color:#60A5FA;">Ease</span></span>
+  </a>
+  <a href="home.html" style="background:linear-gradient(135deg,#1B5EED,#082478);color:white;padding:9px 20px;border-radius:100px;font-family:Sora,sans-serif;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(27,94,237,0.4);">Open App</a>
+</nav>
+
+<!-- Animated logo -->
+<div class="top-section">
+  <div class="logo-ring">
+    <div class="ring1"></div>
+    <div class="ring2"></div>
+    <div class="ring3"></div>
+    <div class="logo-center">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10.5 22L19.5 10.5H13L13 2Z" fill="white"/></svg>
+    </div>
+  </div>
+  <div class="processing-title">Processing Recharge</div>
+  <div class="processing-sub">Please wait · Do not press back</div>
+
+  <!-- Progress bar -->
+  <div class="progress-wrap">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Steps -->
+<div class="steps-wrap">
+  <div class="step-item">
+    <div class="step-circle done">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="white" stroke-width="2.5"/></svg>
+    </div>
+    <span class="step-label done">Payment Verified</span>
+    <span class="step-time">✓ Done</span>
+  </div>
+  <div class="step-item">
+    <div class="step-circle active">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" stroke="white" stroke-width="2"/></svg>
+    </div>
+    <span class="step-label active">Connecting to Airtel...</span>
+  </div>
+  <div class="step-item">
+    <div class="step-circle pending"></div>
+    <span class="step-label pending">Processing Recharge</span>
+  </div>
+  <div class="step-item">
+    <div class="step-circle pending"></div>
+    <span class="step-label pending">Confirming & Done</span>
+  </div>
+</div>
+
+<!-- Order Info – Dynamic Plan Details -->
+<div id="orderInfoContainer" style="margin:0 18px"></div>
+
+
+
+<!-- Next Button (initially hidden) -->
+<div class="next-btn-container">
+  <button class="next-btn" id="nextBtn">
+    Continue to Reward →
+  </button>
+</div>
+
+<script>
+// Helper to get operator name
+const opNames = { airtel: 'Airtel', jio: 'Jio', vi: 'Vi', bsnl: 'BSNL' };
+
+// Load selected plan from sessionStorage
+const selectedPlan = JSON.parse(sessionStorage.getItem('selectedPlan'));
+const number = sessionStorage.getItem('rechargeNumber');
+const operator = sessionStorage.getItem('rechargeOperator');
+const circle = sessionStorage.getItem('rechargeCircle');
+
+if (!selectedPlan || !number) {
+    alert('Session expired. Redirecting to home.');
+    window.location.href = 'home.html';
+}
+
+const opLogo = opNames[operator] || 'Airtel';
+
+// Validity display
+let validityText = '';
+if (selectedPlan.days === 0) validityText = 'NA';
+else if (selectedPlan.days < 1) validityText = (selectedPlan.days * 24) + ' hours';
+else validityText = selectedPlan.days + ' Days';
+
+// Data display
+let dataText = selectedPlan.data;
+
+// Build benefits list
+let benefits = [];
+if (selectedPlan.extra) {
+    benefits = selectedPlan.extra.split(',').map(b => b.trim());
+}
+if (selectedPlan.category && !benefits.includes(selectedPlan.category)) {
+    benefits.unshift(selectedPlan.category);
+}
+
+// Create HTML for order info
+const orderHtml = `
+    <div class="order-info">
+        <div class="op-pill">${opLogo}</div>
+        <div class="order-row">
+            <span class="order-label">Number</span>
+            <span class="order-value">+91 ${number.slice(0,5)} ${number.slice(5)}</span>
+        </div>
+        <div class="order-row">
+            <span class="order-label">Price</span>
+            <span class="order-value">₹${selectedPlan.price}</span>
+        </div>
+        <div class="order-row">
+            <span class="order-label">Validity</span>
+            <span class="order-value">${validityText}</span>
+        </div>
+        <div class="order-row">
+            <span class="order-label">Data</span>
+            <span class="order-value">${dataText}</span>
+        </div>
+        <div class="order-row">
+            <span class="order-label">Calls</span>
+            <span class="order-value">${selectedPlan.calls}</span>
+        </div>
+        <div class="order-row">
+            <span class="order-label">SMS</span>
+            <span class="order-value">${selectedPlan.sms}</span>
+        </div>
+        ${benefits.length > 0 ? `
+            <div class="order-row">
+                <span class="order-label">Benefits</span>
+                <div class="benefits-list">
+                    ${benefits.map(b => `<div class="benefit-chip">✨ ${b}</div>`).join('')}
+                </div>
+            </div>
+        ` : ''}
+        <div class="order-row">
+            <span class="order-label">Cashback</span>
+            <span class="order-value" style="color:#4ADE80">+₹${selectedPlan.cashback}</span>
+        </div>
+        <div class="order-row">
+            <span class="order-label">Circle</span>
+            <span class="order-value">${circle}</span>
+        </div>
+    </div>
+`;
+
+document.getElementById('orderInfoContainer').innerHTML = orderHtml;
+
+// Ad skip countdown and Next button activation
+let adCompleted = false;
+let t = 5;
+const timer = setInterval(() => {
+    t--;
+    const el = document.getElementById('adTimer');
+    const btn = document.getElementById('skipBtn');
+    if (el) el.textContent = t + 's';
+    if (t <= 0) {
+        clearInterval(timer);
+        if (el) el.textContent = '✓';
+        if (btn) {
+            btn.textContent = 'Skip Ad ›';
+            btn.classList.add('skippable');
+            btn.onclick = () => {
+                if (!adCompleted) {
+                    adCompleted = true;
+                    document.getElementById('nextBtn').classList.add('show');
+                }
+            };
+        }
+        // Auto-show next button after 0.5s (user can also click skip)
+        setTimeout(() => {
+            if (!adCompleted) {
+                adCompleted = true;
+                document.getElementById('nextBtn').classList.add('show');
+            }
+        }, 600);
+    }
+}, 1000);
+
+// Steps animation
+const steps = document.querySelectorAll('.step-item');
+let currentStep = 1;
+const stepInterval = setInterval(() => {
+    if (currentStep < steps.length) {
+        const prev = steps[currentStep - 1];
+        const curr = steps[currentStep];
+        if (prev) {
+            prev.querySelector('.step-circle').className = 'step-circle done';
+            prev.querySelector('.step-circle').innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="white" stroke-width="2.5"/></svg>';
+            prev.querySelector('.step-label').className = 'step-label done';
+            if (!prev.querySelector('.step-time')) {
+                const span = document.createElement('span');
+                span.className = 'step-time';
+                span.textContent = '✓ Done';
+                prev.appendChild(span);
+            }
+        }
+        if (curr) {
+            curr.querySelector('.step-circle').className = 'step-circle active';
+            curr.querySelector('.step-circle').innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" stroke="white" stroke-width="2"/></svg>';
+            curr.querySelector('.step-label').className = 'step-label active';
+        }
+        currentStep++;
+    } else {
+        clearInterval(stepInterval);
+    }
+}, 1800);
+
+// Next button click handler
+document.getElementById('nextBtn').addEventListener('click', () => {
+    window.location.href = 'reward.html';
+});
+</script>
+</body>
+</html>

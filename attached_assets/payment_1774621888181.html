@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>BillEase — Secure Payment</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Google AdSense (kept as requested - no other ads present) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1159073302707788" crossorigin="anonymous"></script>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #060D1F;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding-top: 70px;          /* prevents overlap with fixed navbar */
+  padding-bottom: 85px;       /* space for fixed pay button */
+  min-height: 100vh;
+}
+
+/* Fixed navigation */
+.fixed-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(6, 13, 31, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Blue header section */
+.top-blue {
+  background: linear-gradient(135deg, #1B5EED, #082478);
+  padding: 14px 18px 22px;
+  flex-shrink: 0;
+  margin-top: 0;
+  border-radius: 0 0 24px 24px;
+}
+
+.back-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.back-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.page-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  color: white;
+  letter-spacing: -0.2px;
+}
+
+/* Order summary card */
+.order-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(2px);
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+
+.order-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.order-value {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: white;
+  text-align: right;
+}
+
+.benefits-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.benefit-chip {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 100px;
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #4ADE80;
+}
+
+.cashback-row {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.cb-text {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4ADE80;
+}
+
+.cb-val {
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  color: #4ADE80;
+}
+
+/* Main content */
+.body {
+  margin: 0;
+  padding: 12px 18px 0;
+}
+
+.sec-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #1B5EED;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+/* Payment method cards */
+.method-card {
+  background: white;
+  border-radius: 16px;
+  border: 2px solid #E0EAFF;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.2s ease;
+}
+
+.method-card.selected {
+  border-color: #1B5EED;
+  box-shadow: 0 4px 16px rgba(27, 94, 237, 0.15);
+  background: linear-gradient(145deg, #EEF4FF, white);
+}
+
+.method-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.method-info {
+  flex: 1;
+}
+
+.method-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0C1A3B;
+}
+
+.method-card.selected .method-name {
+  color: #1B5EED;
+}
+
+.method-sub {
+  font-size: 10.5px;
+  color: #4B5E7A;
+  margin-top: 2px;
+}
+
+.method-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #E0EAFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  transition: all 0.1s;
+}
+
+.method-card.selected .method-radio {
+  border-color: #1B5EED;
+  background: #1B5EED;
+}
+
+/* Secure badges */
+.secure-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0 10px;
+}
+
+/* Fixed pay bar */
+.pay-bar {
+  background: white;
+  border-top: 1px solid #E0EAFF;
+  padding: 10px 16px 20px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.pay-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #1B5EED, #1040C1);
+  font-family: 'Sora', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(27, 94, 237, 0.4);
+  transition: all 0.2s;
+}
+
+.pay-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(27, 94, 237, 0.5);
+}
+
+/* Responsive touches */
+@media (max-width: 480px) {
+  .fixed-nav {
+    padding: 10px 20px;
+  }
+  .top-blue {
+    padding: 12px 16px 20px;
+  }
+  .body {
+    padding: 12px 14px 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Fixed navigation (brand + open app) - no ads -->
+<div class="fixed-nav">
+  <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+    <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#1B5EED,#082478);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(27,94,237,0.5);">⚡</div>
+    <span style="font-family:Sora,sans-serif;font-size:18px;font-weight:900;color:white;">Bill<span style="color:#60A5FA;">Ease</span></span>
+  </a>
+  <a href="home.html" style="background:linear-gradient(135deg,#1B5EED,#082478);color:white;padding:9px 20px;border-radius:100px;font-family:Sora,sans-serif;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(27,94,237,0.4);">Open App</a>
+</div>
+
+<div class="top-blue">
+  <div class="back-row">
+    <div class="back-btn" id="backButton">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12l7-7M5 12l7 7" stroke="white" stroke-width="2.5"/></svg>
+    </div>
+    <span class="page-title">Payment</span>
+  </div>
+
+  <!-- Dynamic order summary -->
+  <div id="orderSummary" class="order-card">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<div class="body">
+  <div class="sec-label">SELECT PAYMENT METHOD</div>
+
+  <!-- UPI (default selected) -->
+  <div class="method-card selected" id="upi">
+    <div class="method-icon" style="background:#EEF4FF">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#1B5EED" stroke-width="2"/></svg>
+    </div>
+    <div class="method-info">
+      <div class="method-name">UPI Payment</div>
+      <div class="method-sub">GPay · PhonePe · Paytm · BHIM</div>
+    </div>
+    <div class="method-radio">
+      <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="white"/></svg>
+    </div>
+  </div>
+
+  <!-- Debit/Credit Card -->
+  <div class="method-card" id="card">
+    <div class="method-icon" style="background:#F3F0FF">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="#7C3AED" stroke-width="2"/><path d="M2 10h20" stroke="#7C3AED" stroke-width="2"/><path d="M6 15h4" stroke="#7C3AED" stroke-width="2"/></svg>
+    </div>
+    <div class="method-info">
+      <div class="method-name">Debit / Credit Card</div>
+      <div class="method-sub">Visa · Mastercard · RuPay · Amex</div>
+    </div>
+    <div class="method-radio"></div>
+  </div>
+
+  <!-- Net Banking -->
+  <div class="method-card" id="netbanking">
+    <div class="method-icon" style="background:#F0F9FF">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 22V12M8 22V12M13 22V12M18 22V12M21 22H3M21 7L12 2 3 7h18z" stroke="#0284C7" stroke-width="2"/></svg>
+    </div>
+    <div class="method-info">
+      <div class="method-name">Net Banking</div>
+      <div class="method-sub">SBI · HDFC · ICICI · Axis + more</div>
+    </div>
+    <div class="method-radio"></div>
+  </div>
+
+  <!-- BillEase Wallet -->
+  <div class="method-card" id="wallet">
+    <div class="method-icon" style="background:#F0FDF4">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" stroke="#10B981" stroke-width="2"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" stroke="#10B981" stroke-width="2"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z" stroke="#10B981" stroke-width="2"/></svg>
+    </div>
+    <div class="method-info">
+      <div class="method-name">BillEase Wallet</div>
+      <div class="method-sub" id="walletBalanceMsg">Balance: ₹0.00 — Insufficient</div>
+    </div>
+    <div class="method-radio"></div>
+  </div>
+
+  <!-- Security badge -->
+  <div class="secure-row">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#9AACCC" stroke-width="2"/></svg>
+    <span style="font-size:11px;color:#9AACCC;font-weight:600">100% Secure · 256-bit SSL Encrypted</span>
+  </div>
+</div>
+
+<div class="pay-bar">
+  <button class="pay-btn" id="payBtn">Pay Securely</button>
+</div>
+
+<script>
+// ======================== SAFE DATA HANDLING ========================
+const opNames = { airtel: 'Airtel', jio: 'Jio', vi: 'Vi', bsnl: 'BSNL' };
+
+// Retrieve plan and user data
+let selectedPlan = null;
+let rechargeNumber = null;
+let operatorKey = null;
+let circleName = null;
+
+try {
+  selectedPlan = JSON.parse(sessionStorage.getItem('selectedPlan'));
+  rechargeNumber = sessionStorage.getItem('rechargeNumber');
+  operatorKey = sessionStorage.getItem('rechargeOperator');
+  circleName = sessionStorage.getItem('rechargeCircle');
+} catch(e) {
+  console.warn("Session parse error");
+}
+
+// Redirect if critical data missing
+if (!selectedPlan || !rechargeNumber) {
+  alert('No plan selected. Redirecting to plans page.');
+  window.location.href = 'plans.html';
+}
+
+// Helper: safe value getter with defaults
+const safePlanValue = (field, defaultValue = '—') => {
+  if (selectedPlan && selectedPlan[field] !== undefined && selectedPlan[field] !== null && selectedPlan[field] !== '') {
+    return selectedPlan[field];
+  }
+  return defaultValue;
+};
+
+// Price & cashback numbers
+const planPrice = parseFloat(safePlanValue('price', 0));
+const planCashback = parseFloat(safePlanValue('cashback', 0));
+const validityDays = safePlanValue('days', 0);
+const dataOffer = safePlanValue('data', 'Unlimited');
+const callsOffer = safePlanValue('calls', 'Unlimited');
+const smsOffer = safePlanValue('sms', '100/day');
+let extraBenefits = safePlanValue('extra', '');
+let categoryBenefit = safePlanValue('category', '');
+
+// Validity display
+let validityText = '';
+if (validityDays === 0) validityText = 'NA';
+else if (validityDays < 1) validityText = (validityDays * 24) + ' hours';
+else validityText = validityDays + ' Days';
+
+// Operator display
+const operatorDisplay = opNames[operatorKey] || (operatorKey ? operatorKey.charAt(0).toUpperCase() + operatorKey.slice(1) : 'Airtel');
+
+// Format mobile number nicely
+let formattedNumber = rechargeNumber || '0000000000';
+formattedNumber = formattedNumber.replace(/\D/g, '').slice(0,10);
+const maskedNumber = formattedNumber.length === 10 ? `${formattedNumber.slice(0,5)} ${formattedNumber.slice(5)}` : formattedNumber;
+
+// Build benefits array
+let benefitsArray = [];
+if (extraBenefits && typeof extraBenefits === 'string') {
+  benefitsArray = extraBenefits.split(',').map(b => b.trim()).filter(b => b);
+}
+if (categoryBenefit && !benefitsArray.includes(categoryBenefit)) {
+  benefitsArray.unshift(categoryBenefit);
+}
+// Remove any empty/undefined
+benefitsArray = benefitsArray.filter(b => b && b !== '');
+
+// Create order summary HTML
+const orderHtml = `
+  <div class="order-row">
+    <span class="order-label">Operator</span>
+    <span class="order-value">${escapeHtml(operatorDisplay)}</span>
+  </div>
+  <div class="order-row">
+    <span class="order-label">Mobile Number</span>
+    <span class="order-value">+91 ${escapeHtml(maskedNumber)}</span>
+  </div>
+  <div class="order-row">
+    <span class="order-label">Plan Price</span>
+    <span class="order-value">₹${planPrice.toFixed(2)}</span>
+  </div>
+  <div class="order-row">
+    <span class="order-label">Validity</span>
+    <span class="order-value">${escapeHtml(validityText)}</span>
+  </div>
+  <div class="order-row">
+    <span class="order-label">Data</span>
+    <span class="order-value">${escapeHtml(dataOffer)}</span>
+  </div>
+  <div class="order-row">
+    <span class="order-label">Calls</span>
+    <span class="order-value">${escapeHtml(callsOffer)}</span>
+  </div>
+  <div class="order-row">
+    <span class="order-label">SMS</span>
+    <span class="order-value">${escapeHtml(smsOffer)}</span>
+  </div>
+  ${benefitsArray.length > 0 ? `
+    <div class="order-row">
+      <span class="order-label">Benefits</span>
+      <div class="benefits-list">
+        ${benefitsArray.map(b => `<div class="benefit-chip">✨ ${escapeHtml(b)}</div>`).join('')}
+      </div>
+    </div>
+  ` : ''}
+  <div class="cashback-row">
+    <div style="display:flex;align-items:center;gap:6px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10.5 22L19.5 10.5H13L13 2Z" fill="#4ADE80"/></svg>
+      <span class="cb-text">⚡ Cashback on this recharge</span>
+    </div>
+    <span class="cb-val">+₹${planCashback.toFixed(2)}</span>
+  </div>
+  <div class="order-row" style="margin-top:8px">
+    <span class="order-label">Circle</span>
+    <span class="order-value">${escapeHtml(circleName || 'India')}</span>
+  </div>
+`;
+
+document.getElementById('orderSummary').innerHTML = orderHtml;
+
+// Helper to prevent XSS
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/[&<>]/g, function(m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    return m;
+  }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+    return c;
+  });
+}
+
+// Wallet balance from localStorage
+let walletBalance = 0;
+try {
+  const storedBalance = localStorage.getItem('billease_balance');
+  walletBalance = storedBalance ? parseFloat(storedBalance) : 0;
+} catch(e) { walletBalance = 0; }
+
+const walletMsgSpan = document.getElementById('walletBalanceMsg');
+if (walletMsgSpan) {
+  const sufficient = walletBalance >= planPrice;
+  walletMsgSpan.textContent = `Balance: ₹${walletBalance.toFixed(2)} — ${sufficient ? 'Sufficient ✓' : 'Insufficient'}`;
+}
+
+// Update pay button text
+const payBtn = document.getElementById('payBtn');
+if (payBtn) {
+  payBtn.textContent = `Pay ₹${planPrice.toFixed(2)} Securely`;
+}
+
+// ======================== PAYMENT METHOD SELECTION (FIXED RADIO) ========================
+const methodCards = document.querySelectorAll('.method-card');
+
+// Clear all radio inner SVGs and reset
+function resetRadioIcons() {
+  methodCards.forEach(card => {
+    const radioDiv = card.querySelector('.method-radio');
+    if (radioDiv) {
+      radioDiv.innerHTML = ''; // remove any inner svg
+    }
+  });
+}
+
+// Set selected card's radio icon (filled white circle)
+function setSelectedRadioIcon(card) {
+  const radioDiv = card.querySelector('.method-radio');
+  if (radioDiv) {
+    radioDiv.innerHTML = '<svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="white"/></svg>';
+  }
+}
+
+// Initial setup: UPI is selected by default, so ensure its radio has icon and others cleared
+resetRadioIcons();
+const defaultSelected = document.querySelector('.method-card.selected');
+if (defaultSelected) {
+  setSelectedRadioIcon(defaultSelected);
+} else {
+  // fallback: select UPI
+  const upiCard = document.getElementById('upi');
+  if (upiCard) {
+    upiCard.classList.add('selected');
+    setSelectedRadioIcon(upiCard);
+  }
+}
+
+// Add click handlers with proper radio sync
+methodCards.forEach(card => {
+  card.addEventListener('click', () => {
+    // Remove selected class from all
+    methodCards.forEach(c => c.classList.remove('selected'));
+    // Add to current
+    card.classList.add('selected');
+    // Clear all radio inner content, then set icon only on selected
+    resetRadioIcons();
+    setSelectedRadioIcon(card);
+  });
+});
+
+// ======================== PAYMENT VALIDATION & REDIRECT ========================
+document.getElementById('payBtn').addEventListener('click', () => {
+  const selectedMethodElem = document.querySelector('.method-card.selected');
+  if (!selectedMethodElem) {
+    alert('Please select a payment method.');
+    return;
+  }
+  const methodId = selectedMethodElem.id; // 'upi', 'card', 'netbanking', 'wallet'
+  
+  // Wallet balance check
+  if (methodId === 'wallet' && walletBalance < planPrice) {
+    alert(`Insufficient wallet balance. Your balance is ₹${walletBalance.toFixed(2)}. Please add money or choose another method.`);
+    return;
+  }
+  
+  // Store payment info for processing page
+  sessionStorage.setItem('paymentMethod', methodId);
+  sessionStorage.setItem('txnAmount', planPrice.toString());
+  sessionStorage.setItem('txnCashback', planCashback.toString());
+  // Also store essential plan details for receipt
+  sessionStorage.setItem('lastPlanName', selectedPlan?.name || `${dataOffer} Plan`);
+  sessionStorage.setItem('lastOperator', operatorDisplay);
+  sessionStorage.setItem('lastNumber', rechargeNumber);
+  
+  // Redirect to processing simulation
+  window.location.href = 'processing.html';
+});
+
+// ======================== BACK BUTTON ========================
+const backBtn = document.getElementById('backButton');
+if (backBtn) {
+  backBtn.addEventListener('click', () => {
+    window.location.href = 'plans.html';
+  });
+}
+
+// ======================== EXTRA SAFETY: FIX ANY MISSING PLAN DETAILS ========================
+// Ensure that any potential missing fields don't break layout
+if (!selectedPlan) {
+  console.warn("Selected plan missing, but redirect already handled");
+}
+</script>
+</body>
+</html>

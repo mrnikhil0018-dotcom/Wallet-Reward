@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>BillEase — Reward</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1159073302707788" crossorigin="anonymous"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body { 
+  margin:0; 
+  padding:0; 
+  box-sizing:border-box; 
+  min-height:100vh; 
+  font-family:'Plus Jakarta Sans',sans-serif; 
+  background:#060D1F;
+  padding-top: 70px;  /* space for fixed navbar */
+}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:99;border-radius:44px}
+
+/* ── FULLSCREEN AD OVERLAY ── */
+.ad-overlay{position:fixed;inset:0;background:#000;z-index:200;display:none;flex-direction:column;border-radius:44px;overflow:hidden}
+.ad-overlay.show{display:flex}
+.ad-video-area{flex:1;background:linear-gradient(135deg,#0f0f1a,#1a0f2e);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ad-shimmer-full{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);animation:shimmer 1.8s infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.ad-play-big{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ad-playing-text{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,0.5);margin-bottom:6px}
+.ad-brand{font-family:'Sora',sans-serif;font-size:22px;font-weight:900;color:white}
+.ad-tag-pill{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:100px;padding:4px 14px;font-size:11px;font-weight:700;color:rgba(255,255,255,0.4);margin-top:10px}
+
+/* Ad progress bar at bottom */
+.ad-bottom-bar{background:#111;padding:14px 18px 20px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.ad-prog-wrap{flex:1}
+.ad-prog-bg{background:rgba(255,255,255,0.08);border-radius:100px;height:5px;overflow:hidden}
+.ad-prog-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#1B5EED,#3B82F6);width:0%;transition:width 0.1s linear}
+.ad-time-left{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.35);margin-top:5px}
+.ad-skip-big{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.12);border-radius:12px;padding:10px 16px;font-family:'Sora',sans-serif;font-size:12px;font-weight:800;color:rgba(255,255,255,0.3);cursor:default;flex-shrink:0;white-space:nowrap}
+.ad-skip-big.ready{background:rgba(27,94,237,0.25);border-color:#1B5EED;color:#93C5FD;cursor:pointer}
+
+/* ── MAIN SCREEN ── */
+.scroll-body { 
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 16px 16px 30px;
+  background:#060D1F;
+}
+
+/* Success section */
+.success-top{display:flex;flex-direction:column;align-items:center;margin-bottom:20px}
+.check-ring{width:76px;height:76px;border-radius:50%;background:rgba(16,185,129,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:12px;animation:pop-in 0.5s cubic-bezier(0.175,0.885,0.32,1.275)}
+.check-inner{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#10B981,#059669);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(16,185,129,0.5)}
+@keyframes pop-in{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+.success-title{font-family:'Sora',sans-serif;font-size:22px;font-weight:900;color:white;margin-bottom:4px}
+.success-sub{font-size:12px;color:rgba(255,255,255,0.5);text-align:center}
+
+/* Txn card */
+.txn-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:14px 16px;margin-bottom:20px}
+.txn-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.txn-row:last-child{border-bottom:none}
+.txn-label{font-size:12px;color:rgba(255,255,255,0.55);font-weight:600}
+.txn-value{font-family:'Sora',sans-serif;font-size:12px;font-weight:700;color:white}
+.benefit-chip{background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:100px;padding:3px 10px;font-size:10px;font-weight:600;color:#4ADE80;display:inline-block;margin:2px}
+.benefits-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+
+/* Scratch section */
+.scratch-label{font-family:'Sora',sans-serif;font-size:13px;font-weight:800;color:rgba(255,255,255,0.6);text-align:center;margin:16px 0 12px}
+
+/* Locked card */
+.scratch-locked{width:100%;height:160px;border-radius:22px;background:linear-gradient(135deg,#1a2540,#142038);border:2px dashed rgba(255,255,255,0.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;margin-bottom:12px}
+.lock-shimmer{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.02),transparent);animation:shimmer 2.5s infinite}
+.lock-icon-wrap{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center}
+.lock-title{font-family:'Sora',sans-serif;font-size:14px;font-weight:900;color:rgba(255,255,255,0.5)}
+.lock-sub{font-size:11px;color:rgba(255,255,255,0.3);font-weight:600}
+
+/* Watch ad button */
+.watch-ad-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#7C3AED,#5B21B6);font-family:'Sora',sans-serif;font-size:14px;font-weight:800;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(124,58,237,0.4);margin-bottom:12px}
+.watch-ad-btn:active{transform:scale(0.98)}
+
+/* Scratch card active */
+.scratch-wrap{position:relative;width:100%;height:160px;border-radius:22px;overflow:hidden;margin-bottom:12px;display:none}
+.scratch-wrap.visible{display:block;animation:pop-in 0.4s cubic-bezier(0.175,0.885,0.32,1.275)}
+.scratch-reveal-bg{position:absolute;inset:0;background:linear-gradient(135deg,#10B981,#059669,#047857);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.reveal-emoji{font-size:24px;margin-bottom:2px}
+.reveal-won{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.7)}
+.reveal-amt{font-family:'Sora',sans-serif;font-size:50px;font-weight:900;color:white;line-height:1;text-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.reveal-added{font-size:11px;color:rgba(255,255,255,0.75);font-weight:600}
+.reveal-chip{background:rgba(255,255,255,0.2);border-radius:100px;padding:3px 14px;font-family:'Sora',sans-serif;font-size:9.5px;font-weight:800;color:white;margin-top:4px}
+#scratchCanvas{position:absolute;inset:0;border-radius:22px;touch-action:none}
+.scratch-hint-bar{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.5);border-radius:100px;padding:4px 14px;font-family:'Sora',sans-serif;font-size:10px;font-weight:700;color:white;white-space:nowrap;pointer-events:none;transition:opacity 0.3s}
+
+/* Collect button */
+.collect-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#10B981,#059669);font-family:'Sora',sans-serif;font-size:15px;font-weight:800;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(16,185,129,0.4);margin-bottom:12px;transition:all 0.2s}
+.collect-btn:active{transform:scale(0.98)}
+.collect-btn.disabled{opacity:0.5;pointer-events:none}
+
+/* Save later */
+.save-later{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;cursor:pointer}
+.save-later-text{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.4);text-decoration:underline;text-underline-offset:3px}
+
+/* Buttons */
+.btn-home{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#1B5EED,#1040C1);font-family:'Sora',sans-serif;font-size:15px;font-weight:800;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(27,94,237,0.4);margin-bottom:10px}
+.btn-receipt{width:100%;padding:12px;border:1px solid rgba(255,255,255,0.15);border-radius:14px;background:transparent;font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:rgba(255,255,255,0.5);cursor:pointer;margin-bottom:20px}
+</style>
+</head>
+<body>
+
+<nav style="position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(6,13,31,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.07);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;">
+  <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+    <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1B5EED,#082478);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(27,94,237,0.4);">⚡</div>
+    <span style="font-family:Sora,sans-serif;font-size:18px;font-weight:900;color:white;">Bill<span style="color:#60A5FA;">Ease</span></span>
+  </a>
+  <a href="home.html" style="background:linear-gradient(135deg,#1B5EED,#082478);color:white;padding:8px 18px;border-radius:100px;font-family:Sora,sans-serif;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(27,94,237,0.4);">Open App</a>
+</nav>
+
+<canvas id="confetti"></canvas>
+
+<!-- Fullscreen Ad Overlay -->
+<div class="ad-overlay" id="adOverlay">
+  <div class="ad-video-area">
+    <div class="ad-shimmer-full"></div>
+    <div class="ad-label-top" style="position:absolute;top:14px;left:14px;background:rgba(0,0,0,0.5);border-radius:100px;padding:3px 12px;font-size:10px;color:rgba(255,255,255,0.4);">📢 Advertisement</div>
+    <div class="ad-earn-top" style="position:absolute;top:14px;right:14px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:100px;padding:3px 12px;font-size:10px;color:#4ADE80;">🎁 Unlocks Scratch Card</div>
+    <div class="ad-play-big">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3z" fill="rgba(255,255,255,0.7)"/></svg>
+    </div>
+    <div class="ad-playing-text">Now Playing</div>
+    <div class="ad-brand">BillEase Rewards</div>
+    <div class="ad-tag-pill">Sponsored · Your cashback partner</div>
+  </div>
+  <div class="ad-bottom-bar">
+    <div class="ad-prog-wrap">
+      <div class="ad-prog-bg"><div class="ad-prog-fill" id="adProgFill"></div></div>
+      <div class="ad-time-left" id="adTimeLeft">Completing in 5s...</div>
+    </div>
+    <div class="ad-skip-big" id="adSkipBtn">5s</div>
+  </div>
+</div>
+
+<div class="scroll-body">
+
+  <!-- Success section -->
+  <div class="success-top">
+    <div class="check-ring">
+      <div class="check-inner">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L19 7" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="success-title">Recharge Successful! 🎉</div>
+    <div class="success-sub" id="successSub"></div>
+  </div>
+
+  <!-- Transaction card -->
+  <div class="txn-card" id="txnCard"></div>
+
+  <!-- Scratch section -->
+  <div class="scratch-label">🎁 Scratch & Win Bonus Cashback!</div>
+  <div class="scratch-locked" id="lockedCard">
+    <div class="lock-shimmer"></div>
+    <div class="lock-icon-wrap">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="rgba(255,255,255,0.35)" stroke-width="2"/></svg>
+    </div>
+    <div class="lock-title">Scratch Card Locked 🔒</div>
+    <div class="lock-sub">Watch a short video to unlock</div>
+  </div>
+  <button class="watch-ad-btn" id="watchAdBtn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polygon points="5 3 19 12 5 21 5 3" fill="white"/></svg>
+    Watch Ad to Unlock Scratch Card
+  </button>
+
+  <!-- Scratch card (unlocked) -->
+  <div class="scratch-wrap" id="scratchWrap">
+    <div class="scratch-reveal-bg">
+      <div class="reveal-emoji">🎉</div>
+      <div class="reveal-won">You Won!</div>
+      <div class="reveal-amt" id="scratchAmount">₹0</div>
+      <div class="reveal-added">Scratch to claim!</div>
+      <div class="reveal-chip">⚡ Instant Cashback</div>
+    </div>
+    <canvas id="scratchCanvas"></canvas>
+    <div class="scratch-hint-bar" id="scratchHint">👆 Scratch anywhere to reveal!</div>
+  </div>
+
+  <!-- Collect Cashback Button (hidden until scratch is revealed) -->
+  <button class="collect-btn" id="collectBtn" style="display: none;">💰 Collect Cashback</button>
+
+  <!-- Save later option (if user leaves without collecting) -->
+  <div class="save-later" id="saveLater" style="display:none;">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="rgba(255,255,255,0.3)" stroke-width="2"/></svg>
+    <span class="save-later-text">Save for later (Earn page)</span>
+  </div>
+
+  <!-- Buttons -->
+  <button class="btn-home" id="goHomeBtn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="white" stroke-width="2"/></svg>
+    Go to Home
+  </button>
+  <button class="btn-receipt" id="downloadReceiptBtn">📄 Download Receipt</button>
+
+</div>
+
+<script>
+// Helper: get operator name
+const opNames = { airtel: 'Airtel', jio: 'Jio', vi: 'Vi', bsnl: 'BSNL' };
+
+// Load data from sessionStorage
+const selectedPlan = JSON.parse(sessionStorage.getItem('selectedPlan'));
+const number = sessionStorage.getItem('rechargeNumber');
+const operator = sessionStorage.getItem('rechargeOperator');
+const circle = sessionStorage.getItem('rechargeCircle');
+const txnAmount = parseFloat(sessionStorage.getItem('txnAmount'));
+const cashbackEarned = parseFloat(sessionStorage.getItem('txnCashback')) || (selectedPlan ? selectedPlan.cashback : 0);
+const txnId = 'TXN' + Date.now() + Math.random().toString(36).substring(2, 6).toUpperCase();
+
+if (!selectedPlan || !number) {
+    alert('Session expired. Redirecting to home.');
+    window.location.href = 'home.html';
+}
+
+const opLogo = opNames[operator] || 'Airtel';
+
+// Validity display
+let validityText = '';
+if (selectedPlan.days === 0) validityText = 'NA';
+else if (selectedPlan.days < 1) validityText = (selectedPlan.days * 24) + ' hours';
+else validityText = selectedPlan.days + ' Days';
+
+let dataText = selectedPlan.data;
+
+// Build benefits list
+let benefits = [];
+if (selectedPlan.extra) {
+    benefits = selectedPlan.extra.split(',').map(b => b.trim());
+}
+if (selectedPlan.category && !benefits.includes(selectedPlan.category)) {
+    benefits.unshift(selectedPlan.category);
+}
+
+// Update success subtitle
+document.getElementById('successSub').innerHTML = `+91 ${number.slice(0,5)} ${number.slice(5)} recharged with ₹${txnAmount}`;
+
+// Build transaction card HTML
+const txnHtml = `
+    <div class="txn-row"><span class="txn-label">Operator</span><span class="txn-value">${opLogo}</span></div>
+    <div class="txn-row"><span class="txn-label">Plan</span><span class="txn-value">${dataText}</span></div>
+    <div class="txn-row"><span class="txn-label">Price</span><span class="txn-value">₹${selectedPlan.price}</span></div>
+    <div class="txn-row"><span class="txn-label">Validity</span><span class="txn-value">${validityText}</span></div>
+    <div class="txn-row"><span class="txn-label">Calls</span><span class="txn-value">${selectedPlan.calls}</span></div>
+    <div class="txn-row"><span class="txn-label">SMS</span><span class="txn-value">${selectedPlan.sms}</span></div>
+    ${benefits.length ? `<div class="txn-row"><span class="txn-label">Benefits</span><div class="benefits-list">${benefits.map(b => `<div class="benefit-chip">✨ ${b}</div>`).join('')}</div></div>` : ''}
+    <div class="txn-row"><span class="txn-label">Cashback Earned</span><span class="txn-value" style="color:#4ADE80">+₹${cashbackEarned}</span></div>
+    <div class="txn-row"><span class="txn-label">Transaction ID</span><span class="txn-value">${txnId}</span></div>
+    <div class="txn-row"><span class="txn-label">Circle</span><span class="txn-value">${circle}</span></div>
+`;
+
+document.getElementById('txnCard').innerHTML = txnHtml;
+
+// Scratch card persistence
+let scratchUnlocked = false;
+let scratchAmount = 0;
+let scratchRevealed = false;
+let collected = false;
+
+// Load pending scratch cards
+let pendingScratches = JSON.parse(localStorage.getItem('billease_pending_scratch')) || [];
+
+// Check if this transaction already has a pending scratch card
+const existing = pendingScratches.find(s => s.id === txnId);
+if (!existing) {
+    const pending = {
+        id: txnId,
+        amount: 0,
+        revealed: false,
+        collected: false,
+        plan: {
+            operator: opLogo,
+            number: number,
+            price: selectedPlan.price,
+            data: dataText,
+            validity: validityText,
+            calls: selectedPlan.calls,
+            sms: selectedPlan.sms,
+            benefits: benefits,
+            cashback: cashbackEarned
+        },
+        date: new Date().toISOString()
+    };
+    pendingScratches.push(pending);
+    localStorage.setItem('billease_pending_scratch', JSON.stringify(pendingScratches));
+} else {
+    if (existing.collected) {
+        collected = true;
+        scratchUnlocked = true;
+        scratchRevealed = true;
+        scratchAmount = existing.amount;
+        // Show the scratch card with amount but hide collect button
+        document.getElementById('lockedCard').style.display = 'none';
+        document.getElementById('watchAdBtn').style.display = 'none';
+        const scratchWrap = document.getElementById('scratchWrap');
+        scratchWrap.classList.add('visible');
+        document.getElementById('scratchAmount').innerText = `₹${scratchAmount.toFixed(2)}`;
+        // No collect button, mark as already collected
+    } else if (existing.revealed) {
+        scratchUnlocked = true;
+        scratchRevealed = true;
+        scratchAmount = existing.amount;
+        // Show scratch card already revealed, show collect button
+        document.getElementById('lockedCard').style.display = 'none';
+        document.getElementById('watchAdBtn').style.display = 'none';
+        const scratchWrap = document.getElementById('scratchWrap');
+        scratchWrap.classList.add('visible');
+        document.getElementById('scratchAmount').innerText = `₹${scratchAmount.toFixed(2)}`;
+        const collectBtn = document.getElementById('collectBtn');
+        collectBtn.style.display = 'flex';
+        collectBtn.textContent = `💰 Collect ₹${scratchAmount.toFixed(2)} Cashback`;
+    } else if (existing.amount > 0) {
+        // Scratch card unlocked but not revealed
+        scratchUnlocked = true;
+        scratchAmount = existing.amount;
+        unlockScratch(scratchAmount);
+    }
+}
+
+function unlockScratch(amount) {
+    scratchUnlocked = true;
+    scratchAmount = amount;
+    const locked = document.getElementById('lockedCard');
+    const watchBtn = document.getElementById('watchAdBtn');
+    const scratchWrap = document.getElementById('scratchWrap');
+    const saveLater = document.getElementById('saveLater');
+
+    locked.style.transition = 'all 0.35s';
+    locked.style.opacity = '0';
+    locked.style.transform = 'scale(0.94)';
+    watchBtn.style.transition = 'all 0.35s';
+    watchBtn.style.opacity = '0';
+    watchBtn.style.transform = 'translateY(8px)';
+
+    setTimeout(() => {
+        locked.style.display = 'none';
+        watchBtn.style.display = 'none';
+        scratchWrap.classList.add('visible');
+        saveLater.style.display = 'flex';
+        document.getElementById('scratchAmount').innerText = `₹${amount.toFixed(2)}`;
+        initScratch();
+    }, 350);
+}
+
+// Advanced scratch: any touch reveals the whole card and shows collect button
+function initScratch() {
+    const wrap = document.getElementById('scratchWrap');
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    const hint = document.getElementById('scratchHint');
+    canvas.width = wrap.offsetWidth;
+    canvas.height = wrap.offsetHeight;
+
+    // Draw gold layer (the scratchable cover)
+    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    grad.addColorStop(0, '#F59E0B');
+    grad.addColorStop(0.35, '#FBBF24');
+    grad.addColorStop(0.65, '#D97706');
+    grad.addColorStop(1, '#F59E0B');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Dots pattern
+    for (let x = 0; x < canvas.width; x += 12) {
+        for (let y = 0; y < canvas.height; y += 12) {
+            ctx.beginPath();
+            ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,0.2)';
+            ctx.fill();
+        }
+    }
+
+    // Text
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.font = 'bold 16px Sora, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('👆  Scratch anywhere!', canvas.width / 2, canvas.height / 2 - 6);
+    ctx.font = '600 11px Plus Jakarta Sans, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.fillText('Reveal your cashback', canvas.width / 2, canvas.height / 2 + 16);
+
+    let scratching = false;
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return [cx - rect.left, cy - rect.top];
+    }
+
+    function revealFullCard() {
+        // Clear the canvas completely
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hint.style.display = 'none';
+        scratchRevealed = true;
+        // Update pending scratch to revealed
+        const pending = pendingScratches.find(s => s.id === txnId);
+        if (pending) {
+            pending.revealed = true;
+            localStorage.setItem('billease_pending_scratch', JSON.stringify(pendingScratches));
+        }
+        // Show collect button
+        const collectBtn = document.getElementById('collectBtn');
+        collectBtn.style.display = 'flex';
+        collectBtn.textContent = `💰 Collect ₹${scratchAmount.toFixed(2)} Cashback`;
+        // Remove scratch event listeners to prevent further actions
+        canvas.removeEventListener('mousedown', scratchHandler);
+        canvas.removeEventListener('touchstart', scratchHandler);
+    }
+
+    function scratchHandler(e) {
+        e.preventDefault();
+        if (!scratchRevealed) {
+            revealFullCard();
+        }
+    }
+
+    canvas.addEventListener('mousedown', scratchHandler);
+    canvas.addEventListener('touchstart', scratchHandler, { passive: false });
+}
+
+// Collect cashback button
+document.getElementById('collectBtn').addEventListener('click', function() {
+    if (collected) return;
+    if (!scratchRevealed) return;
+
+    // Add scratch amount to wallet
+    let balance = parseFloat(localStorage.getItem('billease_balance')) || 0;
+    let totalEarned = parseFloat(localStorage.getItem('billease_totalEarned')) || 0;
+    balance += scratchAmount;
+    totalEarned += scratchAmount;
+    localStorage.setItem('billease_balance', balance);
+    localStorage.setItem('billease_totalEarned', totalEarned);
+
+    // Mark as collected
+    collected = true;
+    const pending = pendingScratches.find(s => s.id === txnId);
+    if (pending) {
+        pending.collected = true;
+        localStorage.setItem('billease_pending_scratch', JSON.stringify(pendingScratches));
+    }
+
+    // Disable collect button
+    this.classList.add('disabled');
+    this.textContent = `✅ Collected ₹${scratchAmount.toFixed(2)}!`;
+
+    // Optionally show a confetti burst
+    launchConfetti();
+
+    alert(`🎉 ₹${scratchAmount.toFixed(2)} added to your wallet!`);
+});
+
+// Ad logic
+let adTimer, adSeconds = 60;
+
+function startAd() {
+    document.getElementById('adOverlay').classList.add('show');
+    adSeconds = 60;
+    const fill = document.getElementById('adProgFill');
+    const timeLeft = document.getElementById('adTimeLeft');
+    const skipBtn = document.getElementById('adSkipBtn');
+
+    adTimer = setInterval(() => {
+        adSeconds--;
+        const pct = ((60 - adSeconds) / 60) * 100;
+        fill.style.width = pct + '%';
+        timeLeft.textContent = adSeconds > 0 ? `Completing in ${adSeconds}s...` : 'Ad complete!';
+        skipBtn.textContent = adSeconds > 0 ? adSeconds + 's' : 'Close ✕';
+
+        if (adSeconds <= 0) {
+            clearInterval(adTimer);
+            skipBtn.className = 'ad-skip-big ready';
+            skipBtn.onclick = closeAd;
+            setTimeout(closeAd, 600);
+        }
+    }, 1000);
+}
+
+function closeAd() {
+    document.getElementById('adOverlay').classList.remove('show');
+    // Generate random bonus (up to ₹0.50)
+    const bonus = Math.random() * 0.5;
+    scratchAmount = Math.floor(bonus * 100) / 100;
+    if (scratchAmount < 0.01) scratchAmount = 0.01;
+    // Update pending scratch with amount
+    const pending = pendingScratches.find(s => s.id === txnId);
+    if (pending) {
+        pending.amount = scratchAmount;
+        localStorage.setItem('billease_pending_scratch', JSON.stringify(pendingScratches));
+    }
+    unlockScratch(scratchAmount);
+}
+
+// Confetti
+const cc = document.getElementById('confetti');
+const cx = cc.getContext('2d');
+cc.width = window.innerWidth;
+cc.height = window.innerHeight;
+let parts = [];
+
+function launchConfetti() {
+    for (let i = 0; i < 120; i++) {
+        parts.push({
+            x: Math.random() * cc.width, y: -10,
+            w: Math.random() * 10 + 4, h: Math.random() * 5 + 3,
+            color: ['#1B5EED','#10B981','#F59E0B','#EF4444','#8B5CF6','#EC4899','#FBBF24'][Math.floor(Math.random() * 7)],
+            vx: (Math.random() - 0.5) * 5, vy: Math.random() * 4 + 2,
+            rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 10, opacity: 1
+        });
+    }
+    animateConf();
+}
+
+function animateConf() {
+    cx.clearRect(0, 0, cc.width, cc.height);
+    parts = parts.filter(p => p.opacity > 0);
+    parts.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.rotV; p.vy += 0.1;
+        if (p.y > cc.height) p.opacity = 0;
+        cx.save(); cx.globalAlpha = p.opacity;
+        cx.translate(p.x, p.y); cx.rotate(p.rot * Math.PI / 180);
+        cx.fillStyle = p.color; cx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        cx.restore();
+    });
+    if (parts.length > 0) requestAnimationFrame(animateConf);
+}
+
+window.addEventListener('resize', () => {
+    cc.width = window.innerWidth;
+    cc.height = window.innerHeight;
+});
+
+// Event listeners
+document.getElementById('watchAdBtn').addEventListener('click', startAd);
+document.getElementById('saveLater').addEventListener('click', () => {
+    window.location.href = 'home.html';
+});
+document.getElementById('goHomeBtn').addEventListener('click', () => {
+    window.location.href = 'home.html';
+});
+document.getElementById('downloadReceiptBtn').addEventListener('click', () => {
+    const receipt = `BillEase Recharge Receipt
+Transaction ID: ${txnId}
+Operator: ${opLogo}
+Number: +91 ${number}
+Plan: ${dataText}
+Price: ₹${selectedPlan.price}
+Validity: ${validityText}
+Calls: ${selectedPlan.calls}
+SMS: ${selectedPlan.sms}
+Cashback Earned: ₹${cashbackEarned}
+${collected ? `Scratch Card Collected: ₹${scratchAmount}` : (scratchRevealed ? `Scratch Card Revealed but not collected: ₹${scratchAmount}` : 'Scratch Card not yet revealed')}
+Circle: ${circle}
+Date: ${new Date().toLocaleString()}
+Thank you for using BillEase!`;
+    const blob = new Blob([receipt], {type: 'text/plain'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `receipt_${txnId}.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>

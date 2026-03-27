@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>BillEase — Plans</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1159073302707788" crossorigin="anonymous"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body { margin:0; padding:0; box-sizing:border-box; min-height:100vh; font-family:'Plus Jakarta Sans',sans-serif; background:#060D1F; }
+
+/* Top header */
+.top-blue{background:linear-gradient(135deg,#1B5EED,#082478);padding:14px 18px 18px;flex-shrink:0}
+.back-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back-btn{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.page-title{font-family:'Sora',sans-serif;font-size:17px;font-weight:900;color:white}
+.summary{background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.2);border-radius:14px;padding:11px 14px;display:flex;align-items:center;gap:12px}
+.op-logo{background:white;border-radius:7px;padding:3px 10px;font-family:'Sora',sans-serif;font-size:12px;font-weight:900;color:#ED1C24}
+.summary-info{flex:1}
+.summary-num{font-family:'Sora',sans-serif;font-size:13px;font-weight:800;color:white}
+.summary-op{font-size:10px;color:rgba(255,255,255,0.55)}
+.change-btn{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:4px 11px;font-family:'Sora',sans-serif;font-size:10px;font-weight:700;color:#93C5FD;cursor:pointer}
+
+/* Search bar */
+.search-wrap{
+  background:rgba(255,255,255,0.05);
+  margin:12px 14px;
+  border-radius:30px;
+  padding:8px 16px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.search-icon{
+  width:20px;
+  height:20px;
+  opacity:0.5;
+}
+.search-input{
+  flex:1;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:white;
+  font-size:14px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.search-input::placeholder{
+  color:rgba(255,255,255,0.3);
+}
+
+/* Category tabs (horizontal scroll) */
+.categories{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:0 14px;
+  margin-bottom:16px;
+}
+.categories::-webkit-scrollbar{display:none;}
+.category-tab{
+  flex-shrink:0;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:30px;
+  padding:8px 18px;
+  font-family:'Sora',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:rgba(255,255,255,0.6);
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.category-tab.active{
+  background:linear-gradient(135deg,#1B5EED,#1040C1);
+  border-color:#1B5EED;
+  color:white;
+  box-shadow:0 4px 12px rgba(27,94,237,0.3);
+}
+
+/* Plans list */
+.plans-body{
+  padding:12px 14px;
+  background:#060D1F;
+  min-height:calc(100vh - 240px);
+  padding-bottom:100px;
+}
+
+.plan-card{
+  background:white;
+  border-radius:18px;
+  border:2px solid #E0EAFF;
+  padding:14px;
+  margin-bottom:12px;
+  cursor:pointer;
+  position:relative;
+  transition:all 0.2s;
+}
+.plan-card.selected{
+  border-color:#1B5EED;
+  background:linear-gradient(145deg,#EEF4FF,white);
+  box-shadow:0 6px 20px rgba(27,94,237,0.15);
+}
+.plan-card.popular{
+  border-color:#F59E0B;
+}
+.plan-tag{
+  position:absolute;
+  top:0;
+  right:14px;
+  border-radius:0 0 10px 10px;
+  padding:3px 11px;
+  font-family:'Sora',sans-serif;
+  font-size:8.5px;
+  font-weight:800;
+  color:white;
+}
+.tag-popular{background:linear-gradient(135deg,#F59E0B,#D97706);}
+.tag-selected{background:linear-gradient(135deg,#1B5EED,#1040C1);}
+
+.plan-top{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.plan-radio{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  border:2px solid #E0EAFF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.plan-card.selected .plan-radio{
+  border-color:#1B5EED;
+  background:#1B5EED;
+}
+.plan-price{
+  font-family:'Sora',sans-serif;
+  font-size:24px;
+  font-weight:900;
+  color:#0C1A3B;
+}
+.plan-card.selected .plan-price{
+  color:#1B5EED;
+}
+.plan-validity{
+  margin-left:auto;
+  text-align:right;
+}
+.validity-days{
+  font-family:'Sora',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  color:#4B5E7A;
+}
+.validity-label{
+  font-size:9.5px;
+  color:#9AACCC;
+}
+.plan-chips{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.chip{
+  background:#F4F7FF;
+  border:1px solid #E0EAFF;
+  border-radius:100px;
+  padding:3px 9px;
+  font-size:10px;
+  font-weight:700;
+  color:#4B5E7A;
+}
+.plan-card.selected .chip{
+  background:#EEF4FF;
+  border-color:#DBEAFE;
+  color:#1B5EED;
+}
+.chip-benefit{
+  background:#FEF3C7;
+  border-color:#FDE68A;
+  color:#D97706;
+}
+.plan-card.selected .chip-benefit{
+  background:#FEF3C7;
+  border-color:#FDE68A;
+  color:#D97706;
+}
+
+/* Cashback box */
+.cashback-box{
+  background:linear-gradient(135deg,#F0FDF4,#DCFCE7);
+  border:1.5px solid #86EFAC;
+  border-radius:12px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.cb-left{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.cb-icon{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#10B981,#059669);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 4px 10px rgba(16,185,129,0.35);
+}
+.cb-title{
+  font-family:'Sora',sans-serif;
+  font-size:11px;
+  font-weight:700;
+  color:#065F46;
+}
+.cb-sub{
+  font-size:9px;
+  color:#34D399;
+  margin-top:1px;
+  font-weight:600;
+}
+.cb-amount{
+  font-family:'Sora',sans-serif;
+  font-size:22px;
+  font-weight:900;
+  color:#10B981;
+  line-height:1;
+}
+
+/* Proceed button */
+.proceed-bar{
+  background:white;
+  border-top:1px solid #E0EAFF;
+  padding:10px 14px 18px;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:100;
+}
+.proceed-btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#1B5EED,#1040C1);
+  font-family:'Sora',sans-serif;
+  font-size:15px;
+  font-weight:800;
+  color:white;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 8px 20px rgba(27,94,237,0.4);
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav style="position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(6,13,31,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.07);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;">
+  <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+    <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#1B5EED,#082478);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(27,94,237,0.5);">⚡</div>
+    <span style="font-family:Sora,sans-serif;font-size:18px;font-weight:900;color:white;">Bill<span style="color:#60A5FA;">Ease</span></span>
+  </a>
+  <a href="home.html" style="background:linear-gradient(135deg,#1B5EED,#082478);color:white;padding:9px 20px;border-radius:100px;font-family:Sora,sans-serif;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(27,94,237,0.4);">Open App</a>
+</nav>
+
+<div class="top-blue">
+  <div class="back-row">
+    <div class="back-btn" onclick="window.location.href='recharge.html'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12l7-7M5 12l7 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <span class="page-title">Select Plan</span>
+  </div>
+  <div class="summary" id="summaryInfo">
+    <div class="op-logo" id="opLogo">airtel</div>
+    <div class="summary-info">
+      <div class="summary-num" id="summaryNumber">+91 98765 43210</div>
+      <div class="summary-op" id="summaryCircle">Airtel Prepaid · Circle: Mumbai</div>
+    </div>
+    <div class="change-btn" onclick="window.location.href='recharge.html'">Change</div>
+  </div>
+</div>
+
+<!-- Search Bar -->
+<div class="search-wrap">
+  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+  <input type="text" class="search-input" id="searchInput" placeholder="Search by price, data or benefit...">
+</div>
+
+<!-- Category Tabs (horizontal) -->
+<div class="categories" id="categoriesContainer"></div>
+
+<!-- Plans container -->
+<div class="plans-body" id="plansContainer">
+  <div style="text-align:center; padding:40px; color:rgba(255,255,255,0.5);">Loading plans...</div>
+</div>
+
+<div class="proceed-bar">
+  <button class="proceed-btn" id="proceedBtn">Proceed to Pay</button>
+</div>
+
+<script>
+// Helper: cashback based on price (as per slabs)
+function getCashback(price) {
+  if (price < 50) return 1;
+  if (price < 100) return 2;
+  if (price < 200) return 4;
+  if (price < 400) return 5;
+  if (price < 800) return 8;
+  if (price < 1500) return 12;
+  if (price < 2500) return 15;
+  if (price < 4000) return 15;
+  return 15;
+}
+
+// ==================== OPERATOR PLAN DATA (DISTINCT, FROM SCREENSHOTS) ====================
+const plansData = {
+  // ---------- AIRTEL (from screenshots) ----------
+  airtel: {
+    "Unlimited 5G Plans": [
+      { price: 349, days: 28, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 7, popular: true },
+      { price: 379, days: 30, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 8, popular: false },
+      { price: 398, days: 28, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "Netflix Basic", cashback: 8, popular: false },
+      { price: 409, days: 28, data: "Unlimited 5G + 2.5GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "5G A+2", cashback: 8, popular: false },
+      { price: 429, days: 30, data: "Unlimited 5G + 2.5GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "5G A+2", cashback: 8, popular: false },
+      { price: 449, days: 28, data: "Unlimited 5G + 4GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G A+5", cashback: 9, popular: false },
+      { price: 598, days: 28, data: "Unlimited 5G + 2GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "Netflix Basic", cashback: 12, popular: false },
+      { price: 649, days: 56, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G A+", cashback: 12, popular: false },
+      { price: 838, days: 56, data: "Unlimited 5G + 3GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "5G A+3", cashback: 16, popular: false },
+      { price: 979, days: 84, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G A+", cashback: 18, popular: false },
+      { price: 1029, days: 84, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G A+", cashback: 20, popular: false },
+      { price: 1199, days: 84, data: "Unlimited 5G + 2.5GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "5G A+2", cashback: 22, popular: false },
+      { price: 1729, days: 84, data: "Unlimited 5G + 2GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "Netflix Basic", cashback: 30, popular: false },
+      { price: 1798, days: 84, data: "Unlimited 5G + 3GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "5G A+3", cashback: 32, popular: false },
+      { price: 3599, days: 365, data: "Unlimited 5G + 2GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "5G A+", cashback: 50, popular: false },
+      { price: 3999, days: 365, data: "Unlimited 5G + 2.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G A+2", cashback: 55, popular: false }
+    ],
+    "Regular Plans": [
+      { price: 179, days: 24, data: "1GB", calls: "Unlimited", sms: "300 SMS", extra: "", cashback: 4, popular: false },
+      { price: 189, days: 26, data: "1GB", calls: "Unlimited", sms: "300 SMS", extra: "", cashback: 4, popular: false },
+      { price: 199, days: 28, data: "2GB", calls: "Unlimited", sms: "100 SMS/day", extra: "Vi Movies & TV", cashback: 4, popular: true },
+      { price: 219, days: 28, data: "3GB", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "", cashback: 5, popular: false },
+      { price: 299, days: 28, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 6, popular: false },
+      { price: 325, days: 28, data: "10GB", calls: "Unlimited", sms: "300 SMS", extra: "", cashback: 6, popular: false },
+      { price: 339, days: 48, data: "4GB", calls: "Unlimited", sms: "600 SMS", extra: "", cashback: 7, popular: false },
+      { price: 349, days: 28, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 7, popular: false },
+      { price: 355, days: 30, data: "25GB", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "", cashback: 7, popular: false },
+      { price: 369, days: 56, data: "4GB", calls: "Unlimited", sms: "600 SMS", extra: "", cashback: 7, popular: false },
+      { price: 379, days: 30, data: "2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 8, popular: false },
+      { price: 398, days: 28, data: "2GB/day + 2GB", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 8, popular: false },
+      { price: 449, days: 28, data: "3GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 9, popular: false },
+      { price: 469, days: 28, data: "2.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 9, popular: false },
+      { price: 470, days: 84, data: "Unlimited", calls: "Unlimited", sms: "900 SMS", extra: "", cashback: 9, popular: false },
+      { price: 548, days: 84, data: "7GB", calls: "Unlimited", sms: "1000 SMS", extra: "", cashback: 10, popular: false },
+      { price: 579, days: 56, data: "1.5GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "Adobe Express Premium", cashback: 12, popular: false },
+      { price: 589, days: 30, data: "50GB", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "Adobe Express Premium", cashback: 12, popular: false },
+      { price: 609, days: 30, data: "60GB", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "Adobe Express Premium", cashback: 12, popular: false },
+      { price: 619, days: 60, data: "1.5GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "", cashback: 12, popular: false },
+      { price: 799, days: 77, data: "1.5GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "Adobe Express Premium", cashback: 14, popular: false },
+      { price: 859, days: 84, data: "1.5GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "Adobe Express Premium", cashback: 16, popular: false },
+      { price: 929, days: 90, data: "1.5GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "Adobe Express Premium", cashback: 18, popular: false },
+      { price: 1729, days: 84, data: "Unlimited 5G + 2GB/day", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "Netflix Basic", cashback: 30, popular: false },
+      { price: 2249, days: 365, data: "30GB", calls: "Unlimited local/STD", sms: "100 SMS/day", extra: "", cashback: 35, popular: false }
+    ],
+    "Data Only Packs": [
+      { price: 22, days: 1, data: "1GB", calls: "NA", sms: "NA", extra: "1 day validity", cashback: 1, popular: false },
+      { price: 26, days: 1, data: "1.5GB", calls: "NA", sms: "NA", extra: "1 day validity", cashback: 1, popular: false },
+      { price: 33, days: 1, data: "2GB", calls: "NA", sms: "NA", extra: "1 day validity", cashback: 1, popular: false },
+      { price: 49, days: 1, data: "Unlimited", calls: "NA", sms: "NA", extra: "1 day validity", cashback: 1, popular: false },
+      { price: 51, days: 0, data: "1GB", calls: "NA", sms: "NA", extra: "5G Top Up (Existing plan)", cashback: 1, popular: false },
+      { price: 77, days: 7, data: "5GB", calls: "NA", sms: "NA", extra: "7 days validity", cashback: 2, popular: false },
+      { price: 100, days: 30, data: "6GB", calls: "NA", sms: "NA", extra: "JioHotstar Mobile 1 month", cashback: 2, popular: false },
+      { price: 161, days: 30, data: "12GB", calls: "NA", sms: "NA", extra: "30 days validity", cashback: 3, popular: false },
+      { price: 195, days: 30, data: "12GB", calls: "NA", sms: "NA", extra: "JioHotstar Mobile 3 months", cashback: 4, popular: false },
+      { price: 279, days: 30, data: "1GB", calls: "NA", sms: "NA", extra: "Netflix Basic", cashback: 5, popular: false },
+      { price: 361, days: 30, data: "50GB", calls: "NA", sms: "NA", extra: "JioHotstar Mobile 3 months", cashback: 7, popular: false }
+    ],
+    "Top-up / Talktime": [
+      { price: 10, days: 0, data: "Talktime ₹7.47", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 20, days: 0, data: "Talktime ₹14.95", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 50, days: 0, data: "Talktime ₹39.37", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 100, days: 0, data: "Talktime ₹81.75", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 2, popular: false },
+      { price: 120, days: 0, data: "Talktime ₹98.69", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 3, popular: false },
+      { price: 500, days: 0, data: "Talktime ₹423.73", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 8, popular: false },
+      { price: 1000, days: 0, data: "Talktime ₹847.46", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 10, popular: false },
+      { price: 5000, days: 0, data: "Talktime ₹4237.29", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 60, popular: false }
+    ],
+    "International Roaming": [
+      { price: 118, days: 28, data: "Activation", calls: "Free incoming", sms: "NA", extra: "Roaming service activation", cashback: 2, popular: false },
+      { price: 595, days: 1, data: "1GB", calls: "100 mins OG", sms: "100 SMS", extra: "In-Flight roaming", cashback: 10, popular: false },
+      { price: 698, days: 1, data: "1GB", calls: "100 mins IC+OG", sms: "10 SMS", extra: "USA/Europe/Gulf", cashback: 12, popular: false },
+      { price: 699, days: 0, data: "2GB", calls: "NA", sms: "NA", extra: "USA/Europe/Gulf/Asia/Africa", cashback: 12, popular: false },
+      { price: 898, days: 5, data: "2GB", calls: "150 mins IC+OG", sms: "20 SMS", extra: "USA/Europe/Gulf", cashback: 16, popular: false },
+      { price: 1198, days: 10, data: "3GB", calls: "200 mins IC+OG", sms: "20 SMS", extra: "USA/Europe/Gulf", cashback: 20, popular: false },
+      { price: 2998, days: 30, data: "10GB", calls: "300 mins IC+OG", sms: "20 SMS", extra: "USA/Europe/Gulf", cashback: 45, popular: false },
+      { price: 4999, days: 365, data: "7GB", calls: "100 mins IC+OG", sms: "200 outgoing", extra: "Global roaming pack", cashback: 65, popular: false }
+    ],
+    "ISD Packs": [
+      { price: 18, days: 28, data: "ISD Pack", calls: "Discounted ISD rates", sms: "NA", extra: "International calling", cashback: 1, popular: false }
+    ],
+    "Entertainment & OTT Packs": [
+      { price: 49, days: 1, data: "Unlimited", calls: "NA", sms: "NA", extra: "JioHotstar Mobile", cashback: 1, popular: false },
+      { price: 100, days: 30, data: "6GB", calls: "NA", sms: "NA", extra: "JioHotstar Mobile 1 month", cashback: 2, popular: false },
+      { price: 161, days: 30, data: "12GB", calls: "NA", sms: "NA", extra: "30 days validity", cashback: 3, popular: false },
+      { price: 195, days: 30, data: "12GB", calls: "NA", sms: "NA", extra: "JioHotstar Mobile 3 months", cashback: 4, popular: false },
+      { price: 279, days: 30, data: "1GB", calls: "NA", sms: "NA", extra: "Netflix Basic", cashback: 5, popular: false },
+      { price: 361, days: 30, data: "50GB", calls: "NA", sms: "NA", extra: "JioHotstar Mobile 3 months", cashback: 7, popular: false },
+      { price: 398, days: 28, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "Netflix Basic", cashback: 8, popular: false },
+      { price: 598, days: 28, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "Netflix Basic", cashback: 12, popular: false },
+      { price: 1729, days: 84, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "Netflix Basic", cashback: 30, popular: false }
+    ]
+  },
+  // ---------- JIO (from screenshots – full list) ----------
+  jio: {
+    "Unlimited 5G Plans": [
+      { price: 349, days: 28, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 7, popular: true },
+      { price: 399, days: 28, data: "Unlimited 5G + 2.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+3 Unlimited", cashback: 8, popular: false },
+      { price: 449, days: 28, data: "Unlimited 5G + 3GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+3 Unlimited", cashback: 9, popular: false },
+      { price: 500, days: 28, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+6 Unlimited", cashback: 10, popular: true },
+      { price: 545, days: 28, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G FC+6", cashback: 10, popular: true },
+      { price: 629, days: 56, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+3 Unlimited", cashback: 12, popular: false },
+      { price: 859, days: 84, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+3 Unlimited", cashback: 16, popular: false },
+      { price: 899, days: 90, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+3 Unlimited", cashback: 16, popular: false },
+      { price: 949, days: 84, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+4 Unlimited", cashback: 18, popular: false },
+      { price: 1029, days: 84, data: "Unlimited 5G + 2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+4 Unlimited", cashback: 20, popular: false },
+      { price: 1799, days: 84, data: "Unlimited 5G + 3GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+3 Unlimited", cashback: 30, popular: false },
+      { price: 2025, days: 200, data: "Unlimited 5G + 2.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+3 Unlimited", cashback: 35, popular: false },
+      { price: 3599, days: 365, data: "Unlimited 5G + 2.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+3 Unlimited", cashback: 50, popular: false },
+      { price: 3999, days: 365, data: "Unlimited 5G + 2.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+4 Unlimited", cashback: 55, popular: false }
+    ],
+    "Regular Plans": [
+      { price: 199, days: 28, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS", extra: "", cashback: 4, popular: true },
+      { price: 299, days: 42, data: "2GB/day", calls: "Unlimited", sms: "100 SMS", extra: "", cashback: 6, popular: false },
+      { price: 349, days: 28, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS", extra: "", cashback: 7, popular: false },
+      { price: 495, days: 28, data: "1.5GB/day + 5GB", calls: "Unlimited", sms: "100 SMS", extra: "Fancode", cashback: 10, popular: false },
+      { price: 599, days: 84, data: "3GB/day", calls: "Unlimited", sms: "100 SMS", extra: "", cashback: 10, popular: false },
+      { price: 799, days: 84, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS", extra: "JioTV", cashback: 14, popular: false },
+      { price: 889, days: 84, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Free 18-month pro plan", cashback: 16, popular: false }
+    ],
+    "Data Only Packs": [
+      { price: 49, days: 1, data: "Unlimited", calls: "NA", sms: "NA", extra: "1 day validity", cashback: 1, popular: false },
+      { price: 100, days: 30, data: "5GB", calls: "NA", sms: "NA", extra: "JioHotstar", cashback: 2, popular: false },
+      { price: 195, days: 90, data: "15GB", calls: "NA", sms: "NA", extra: "JioHotstar", cashback: 4, popular: false }
+    ],
+    "Top-up / Talktime": [
+      { price: 10, days: 0, data: "Talktime ₹7.47", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 20, days: 0, data: "Talktime ₹14.95", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 50, days: 0, data: "Talktime ₹39.37", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 1000, days: 0, data: "Talktime ₹844.46", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 10, popular: false }
+    ],
+    "International Roaming": [
+      { price: 499, days: 1, data: "Roaming Pack", calls: "10 mins to India", sms: "NA", extra: "Gulf region", cashback: 10, popular: false },
+      { price: 891, days: 7, data: "Roaming Pack", calls: "Unlimited to India", sms: "NA", extra: "Saudi Arabia", cashback: 16, popular: false },
+      { price: 1691, days: 14, data: "Roaming Pack", calls: "Unlimited to India", sms: "NA", extra: "Canada", cashback: 30, popular: false }
+    ],
+    "ISD Packs": [
+      { price: 18, days: 28, data: "ISD Pack", calls: "ISD Calls", sms: "NA", extra: "ISD Pack", cashback: 1, popular: false }
+    ],
+    "Entertainment & OTT Packs": [] // Jio has these in other sections already
+  },
+  // ---------- VI (from screenshots – comprehensive) ----------
+  vi: {
+    "Unlimited 5G Plans": [
+      { price: 349, days: 28, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 7, popular: false },
+      { price: 379, days: 30, data: "2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 8, popular: false },
+      { price: 469, days: 28, data: "2.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+2 Unlimited", cashback: 9, popular: false },
+      { price: 579, days: 56, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 12, popular: false },
+      { price: 649, days: 56, data: "2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 12, popular: false },
+      { price: 799, days: 77, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 14, popular: false },
+      { price: 859, days: 84, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 16, popular: false },
+      { price: 1749, days: 180, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 30, popular: false },
+      { price: 3499, days: 365, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 50, popular: false },
+      { price: 3599, days: 365, data: "2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G Unlimited", cashback: 50, popular: false },
+      { price: 3999, days: 365, data: "2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+2 Unlimited", cashback: 55, popular: false },
+      { price: 4999, days: 365, data: "2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "5G+5 Unlimited", cashback: 65, popular: false }
+    ],
+    "Regular Plans": [
+      { price: 179, days: 24, data: "1GB", calls: "Unlimited", sms: "300 SMS", extra: "", cashback: 4, popular: false },
+      { price: 199, days: 28, data: "2GB", calls: "Unlimited", sms: "100 SMS/day", extra: "Vi Movies & TV", cashback: 4, popular: true },
+      { price: 299, days: 28, data: "1GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "Vi Movies & TV", cashback: 6, popular: false },
+      { price: 349, days: 28, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 7, popular: false },
+      { price: 365, days: 28, data: "2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 7, popular: false },
+      { price: 449, days: 28, data: "3GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 9, popular: false },
+      { price: 579, days: 56, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 12, popular: false },
+      { price: 696, days: 56, data: "2GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 12, popular: false },
+      { price: 799, days: 77, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 14, popular: false },
+      { price: 859, days: 84, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS/day", extra: "", cashback: 16, popular: false },
+      { price: 2249, days: 365, data: "30GB", calls: "Unlimited", sms: "3600 SMS", extra: "", cashback: 35, popular: false }
+    ],
+    "Data Only Packs": [
+      { price: 48, days: 3, data: "6GB", calls: "NA", sms: "NA", extra: "ADD-ON Data pack", cashback: 1, popular: false },
+      { price: 69, days: 28, data: "3GB", calls: "NA", sms: "NA", extra: "ADD-ON Data pack", cashback: 2, popular: false },
+      { price: 89, days: 7, data: "6GB", calls: "NA", sms: "NA", extra: "ADD-ON Data pack", cashback: 2, popular: false },
+      { price: 139, days: 28, data: "12GB", calls: "NA", sms: "NA", extra: "ADD-ON Data pack", cashback: 3, popular: false },
+      { price: 175, days: 28, data: "10GB", calls: "NA", sms: "NA", extra: "Vi Movies & TV", cashback: 4, popular: false },
+      { price: 195, days: 90, data: "15GB", calls: "NA", sms: "NA", extra: "JioHotstar", cashback: 4, popular: false }
+    ],
+    "Top-up / Talktime": [
+      { price: 10, days: 0, data: "Talktime ₹7.47", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 20, days: 0, data: "Talktime ₹14.95", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 50, days: 0, data: "Talktime ₹39.37", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 100, days: 0, data: "Talktime ₹81.75", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 2, popular: false },
+      { price: 500, days: 0, data: "Talktime ₹423.73", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 8, popular: false },
+      { price: 1000, days: 0, data: "Talktime ₹847.46", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 10, popular: false }
+    ],
+    "International Roaming": [
+      { price: 495, days: 3, data: "Roaming Pack", calls: "50 mins outgoing", sms: "NA", extra: "Local + call back home", cashback: 8, popular: false },
+      { price: 695, days: 1, data: "Roaming Pack", calls: "120 mins outgoing", sms: "NA", extra: "Free incoming", cashback: 12, popular: false },
+      { price: 995, days: 10, data: "Roaming Pack", calls: "100 mins outgoing", sms: "NA", extra: "Local + call back home", cashback: 16, popular: false },
+      { price: 1199, days: 20, data: "2GB Data", calls: "150 mins outgoing", sms: "NA", extra: "Free incoming", cashback: 20, popular: false },
+      { price: 2998, days: 30, data: "5GB Data", calls: "200 mins outgoing", sms: "NA", extra: "Free incoming", cashback: 45, popular: false }
+    ],
+    "ISD Packs": [
+      { price: 18, days: 28, data: "ISD Pack", calls: "ISD Calls", sms: "NA", extra: "ISD Pack", cashback: 1, popular: false }
+    ],
+    "Entertainment & OTT Packs": [] // Vi packs mostly in Regular section
+  },
+  // ---------- BSNL (from screenshots) ----------
+  bsnl: {
+    "Unlimited 5G Plans": [], // No 5G for BSNL
+    "Regular Plans": [
+      { price: 99, days: 14, data: "50MB", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited voice calls Local/STD", cashback: 2, popular: false },
+      { price: 147, days: 24, data: "5GB", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited Data (40kbps after 5GB)", cashback: 3, popular: false },
+      { price: 153, days: 24, data: "1GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited Voice Local/STD Calls", cashback: 3, popular: false },
+      { price: 197, days: 35, data: "5GB", calls: "300 mins", sms: "100 SMS", extra: "300 min voice calls any-net", cashback: 4, popular: false },
+      { price: 199, days: 28, data: "2GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited Voice + Unlimited Data (40kbps after 2GB/day)", cashback: 4, popular: true },
+      { price: 225, days: 30, data: "2.5GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited voice + 2.5GB/day Data", cashback: 5, popular: false },
+      { price: 228, days: 30, data: "2GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited voice + Unlimited Data (40kbps after 2GB/day)", cashback: 5, popular: false },
+      { price: 229, days: 30, data: "2GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited voice +2GB/day+ 100 SMS/day", cashback: 5, popular: false },
+      { price: 239, days: 30, data: "2GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited voice +2GB/day+ 100 SMS/day+ Rs.10 Talk value", cashback: 5, popular: false },
+      { price: 247, days: 30, data: "50GB", calls: "Unlimited", sms: "100 SMS/day", extra: "Unlimited Voice + 50GB data + 100 SMS/day + Rs.10 talk value", cashback: 5, popular: false },
+      { price: 249, days: 35, data: "2GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited voice + 2GB/day + 100 SMS/day", cashback: 5, popular: false },
+      { price: 299, days: 30, data: "3GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited Voice + 3GB/day + 100 SMS/day", cashback: 6, popular: false },
+      { price: 319, days: 60, data: "10GB", calls: "Unlimited", sms: "300 SMS", extra: "Unlimited Voice + Unlimited Data (40kbps after 10GB)", cashback: 6, popular: false },
+      { price: 347, days: 50, data: "2GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited voice + Unlimited Data (40kbps after 2GB/day)", cashback: 7, popular: false },
+      { price: 411, days: 60, data: "100GB", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited Data (40kbps after 100GB)", cashback: 8, popular: false },
+      { price: 439, days: 80, data: "Unlimited", calls: "Unlimited", sms: "300 SMS", extra: "Unlimited Voice +300 SMS", cashback: 8, popular: false },
+      { price: 449, days: 90, data: "5GB", calls: "Unlimited", sms: "100 SMS/day", extra: "Unlimited voice +5GB +100 SMS/day (GP2/Deactive customers)", cashback: 8, popular: false },
+      { price: 485, days: 72, data: "2.5GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited Voice + Unlimited Data (40kbps after 2.5GB/day)", cashback: 8, popular: false },
+      { price: 599, days: 70, data: "3GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited Voice + Unlimited Data (40kbps after 3GB/day) + 3GB FREE via App", cashback: 10, popular: false },
+      { price: 897, days: 165, data: "24GB", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited voice + Unlimited Data (40kbps after 24GB)", cashback: 14, popular: false },
+      { price: 997, days: 164, data: "2GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited voice + Unlimited Data (40kbps after 2GB/day)", cashback: 16, popular: false },
+      { price: 1499, days: 300, data: "32GB", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited Voice + Unlimited Data (40kbps after 32GB)", cashback: 25, popular: false },
+      { price: 1999, days: 330, data: "1.5GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited Voice + Unlimited Data (40kbps after 1.5GB/day)", cashback: 30, popular: false },
+      { price: 2399, days: 365, data: "2.5GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited voice + Unlimited Data (40kbps after 2.5GB/day)", cashback: 35, popular: false },
+      { price: 2799, days: 365, data: "3GB/day", calls: "Unlimited", sms: "100 SMS", extra: "Unlimited Voice + Unlimited Data (40kbps after 3GB/day)", cashback: 40, popular: false }
+    ],
+    "Data Only Packs": [
+      { price: 16, days: 1, data: "2GB", calls: "NA", sms: "NA", extra: "Unlimited Data (40kbps after 2GB)", cashback: 1, popular: false },
+      { price: 58, days: 7, data: "8GB/7 days", calls: "NA", sms: "NA", extra: "Unlimited Data (40kbps after 8GB)", cashback: 1, popular: false },
+      { price: 105, days: 7, data: "20GB/7 days", calls: "NA", sms: "NA", extra: "Unlimited Data (40kbps after 20GB)", cashback: 2, popular: false },
+      { price: 198, days: 30, data: "40GB", calls: "NA", sms: "NA", extra: "Unlimited Data (40kbps after 40GB)", cashback: 4, popular: false },
+      { price: 411, days: 60, data: "100GB", calls: "NA", sms: "NA", extra: "Unlimited Data (40kbps after 100GB)", cashback: 8, popular: false }
+    ],
+    "Top-up / Talktime": [
+      { price: 10, days: 0, data: "Talktime ₹7.47", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 20, days: 0, data: "Talktime ₹14.94", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 50, days: 0, data: "Talktime ₹39.37", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 1, popular: false },
+      { price: 100, days: 0, data: "Talktime ₹81.75", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 2, popular: false },
+      { price: 220, days: 0, data: "Talktime ₹220", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 4, popular: false },
+      { price: 500, days: 0, data: "Talktime ₹500", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 8, popular: false },
+      { price: 1000, days: 0, data: "Talktime ₹844.45", calls: "Unlimited", sms: "NA", extra: "Talktime", cashback: 10, popular: false }
+    ],
+    "International Roaming": [
+      { price: 167, days: 30, data: "Activation", calls: "NA", sms: "NA", extra: "IR activation for 30 days", cashback: 3, popular: false },
+      { price: 279, days: 28, data: "IR Pack", calls: "Free incoming", sms: "NA", extra: "Singapore roaming", cashback: 5, popular: false },
+      { price: 497, days: 1, data: "100MB", calls: "40 mins OG to Local + 40 mins OG to India", sms: "NA", extra: "UAE roaming", cashback: 8, popular: false },
+      { price: 511, days: 1, data: "200MB", calls: "NA", sms: "NA", extra: "IR SIM replacement required", cashback: 8, popular: false },
+      { price: 659, days: 1, data: "50MB", calls: "100 mins OG Local + 100 mins OG to India", sms: "100 SMS", extra: "Sri Lanka/Canada/Iceland", cashback: 10, popular: false },
+      { price: 705, days: 1, data: "200MB", calls: "30 mins OG", sms: "NA", extra: "Free incoming + 30 mins outgoing", cashback: 12, popular: false },
+      { price: 895, days: 1, data: "200MB", calls: "NA", sms: "NA", extra: "Bhutan roaming", cashback: 14, popular: false },
+      { price: 898, days: 3, data: "250MB", calls: "120 mins OG Local + 60 mins OG to India", sms: "NA", extra: "UAE roaming", cashback: 14, popular: false },
+      { price: 1799, days: 7, data: "1GB", calls: "10 mins OG", sms: "5 SMS", extra: "IR STV with voice & SMS freebies", cashback: 28, popular: false },
+      { price: 2199, days: 7, data: "1000MB", calls: "200 mins OG Local + 200 mins OG to India", sms: "NA", extra: "UAE roaming", cashback: 35, popular: false },
+      { price: 3599, days: 14, data: "2GB", calls: "20 mins OG", sms: "10 SMS", extra: "IR STV with voice & SMS freebies", cashback: 50, popular: false },
+      { price: 5399, days: 28, data: "3GB", calls: "30 mins OG", sms: "15 SMS", extra: "IR STV with voice & SMS freebies", cashback: 75, popular: false }
+    ],
+    "ISD Packs": [],
+    "Entertainment & OTT Packs": [
+      { price: 15, days: 3, data: "IVR Consultation", calls: "NA", sms: "NA", extra: "Counseling services (Health, Career, Relationship)", cashback: 1, popular: false },
+      { price: 23, days: 0, data: "IVR Consultation", calls: "NA", sms: "NA", extra: "23 min of Consultation on IVR", cashback: 1, popular: false },
+      { price: 28, days: 30, data: "BiTV Pack", calls: "NA", sms: "NA", extra: "7 OTTs (LIONSGATE PLAY, ETV Win, VROTT, Premiumflix, Nammaflix, Gujari, Fridaay)", cashback: 1, popular: false },
+      { price: 29, days: 30, data: "BiTV Pack", calls: "NA", sms: "NA", extra: "7 OTTs (ShemarooMe, LIONSGATEPLAY, Dangal Play, VROTT, Premiumflix, Gurjari, Fridaay)", cashback: 1, popular: false },
+      { price: 31, days: 0, data: "IVR Consultation", calls: "NA", sms: "NA", extra: "31 min of Consultation on IVR", cashback: 1, popular: false },
+      { price: 36, days: 30, data: "SMS Alerts", calls: "NA", sms: "NA", extra: "Cricket score alerts + News/Jokes/Love/Shayari", cashback: 1, popular: false },
+      { price: 45, days: 15, data: "IVR Consultation", calls: "NA", sms: "NA", extra: "Counseling services (Health, Career, Relationship)", cashback: 1, popular: false },
+      { price: 73, days: 30, data: "Kids Videos", calls: "NA", sms: "NA", extra: "Kids videos + Score alerts + News/Jokes/Love/Shayari", cashback:  1, popular: false },
+      { price: 81, days: 30, data: "Ubarri Services", calls: "NA", sms: "NA", extra: "81 min Consultation with Premium Astrologers", cashback:  2, popular: false },
+      { price: 85, days: 30, data: "IVR Consultation", calls: "NA", sms: "NA", extra: "Counseling services (Health, Career, Relationship)", cashback: 2, popular: false },
+      { price: 151, days: 30, data: "OTT Pack", calls: "NA", sms: "NA", extra: "10+ OTTs (SonyLiv, ShemarooMe, LIONSGATEPLAY, Sun NXT, Aha, Dangal Play)", cashback: 3, popular: false }
+    ]
+  }
+};
+
+// Ensure cashback for any missing (if any)
+for (let op in plansData) {
+  for (let section in plansData[op]) {
+    plansData[op][section].forEach(plan => {
+      if (!plan.cashback) plan.cashback = getCashback(plan.price);
+    });
+  }
+}
+
+// Get URL parameters
+const urlParams = new URLSearchParams(window.location.search);
+let selectedNumber = urlParams.get('number') || sessionStorage.getItem('rechargeNumber') || '9876543210';
+let selectedOperator = urlParams.get('operator') || sessionStorage.getItem('rechargeOperator') || 'airtel';
+let selectedCircle = urlParams.get('circle') || sessionStorage.getItem('rechargeCircle') || 'Mumbai';
+
+if (!['airtel','jio','vi','bsnl'].includes(selectedOperator)) selectedOperator = 'airtel';
+
+sessionStorage.setItem('rechargeNumber', selectedNumber);
+sessionStorage.setItem('rechargeOperator', selectedOperator);
+sessionStorage.setItem('rechargeCircle', selectedCircle);
+
+// Update summary UI
+const formattedNumber = selectedNumber.slice(0,5) + ' ' + selectedNumber.slice(5);
+document.getElementById('summaryNumber').innerHTML = `+91 ${formattedNumber}`;
+const opNames = { airtel:'Airtel', jio:'Jio', vi:'Vi', bsnl:'BSNL' };
+const opColors = { airtel:'#ED1C24', jio:'#8B5CF6', vi:'#E5007E', bsnl:'#008000' };
+const opLogo = opNames[selectedOperator];
+document.getElementById('opLogo').innerHTML = opLogo;
+document.getElementById('opLogo').style.background = 'white';
+document.getElementById('opLogo').style.color = opColors[selectedOperator];
+document.getElementById('summaryCircle').innerHTML = `${opLogo} Prepaid · Circle: ${selectedCircle}`;
+
+// Global state
+let currentSelectedPlan = null;
+let currentCategory = 'All';
+let currentSearchTerm = '';
+
+// Get all categories for this operator (including "All")
+function getOperatorCategories() {
+  const sections = plansData[selectedOperator] || {};
+  const cats = Object.keys(sections).filter(cat => sections[cat].length > 0);
+  return ['All', ...cats];
+}
+
+// Get all plans for this operator (flattened)
+function getAllPlans() {
+  const sections = plansData[selectedOperator] || {};
+  let all = [];
+  for (let cat in sections) {
+    all.push(...sections[cat].map(p => ({ ...p, category: cat })));
+  }
+  return all;
+}
+
+// Filter plans based on category and search
+function getFilteredPlans() {
+  let plans = getAllPlans();
+  if (currentCategory !== 'All') {
+    plans = plans.filter(p => p.category === currentCategory);
+  }
+  if (currentSearchTerm) {
+    const term = currentSearchTerm.toLowerCase();
+    plans = plans.filter(p => 
+      p.price.toString().includes(term) ||
+      p.data.toLowerCase().includes(term) ||
+      (p.extra && p.extra.toLowerCase().includes(term)) ||
+      (p.calls && p.calls.toLowerCase().includes(term)) ||
+      p.days.toString().includes(term)
+    );
+  }
+  return plans;
+}
+
+// Render category tabs
+function renderTabs() {
+  const categories = getOperatorCategories();
+  const container = document.getElementById('categoriesContainer');
+  container.innerHTML = '';
+  categories.forEach(cat => {
+    const tab = document.createElement('div');
+    tab.className = `category-tab ${cat === currentCategory ? 'active' : ''}`;
+    tab.textContent = cat;
+    tab.onclick = () => {
+      currentCategory = cat;
+      renderTabs();
+      renderPlans();
+    };
+    container.appendChild(tab);
+  });
+}
+
+// Render plans
+function renderPlans() {
+  const plans = getFilteredPlans();
+  const container = document.getElementById('plansContainer');
+  if (plans.length === 0) {
+    container.innerHTML = '<div style="text-align:center; padding:40px; color:rgba(255,255,255,0.5);">No plans found</div>';
+    return;
+  }
+  container.innerHTML = '';
+  // Sort by price
+  const sorted = [...plans].sort((a,b) => a.price - b.price);
+  sorted.forEach(plan => {
+    const card = document.createElement('div');
+    card.className = `plan-card ${plan.popular ? 'popular' : ''}`;
+    if (currentSelectedPlan && currentSelectedPlan.price === plan.price && currentSelectedPlan.category === plan.category) {
+      card.classList.add('selected');
+    }
+    // Tag
+    if (plan.popular && (!currentSelectedPlan || currentSelectedPlan.price !== plan.price)) {
+      const tag = document.createElement('div');
+      tag.className = 'plan-tag tag-popular';
+      tag.innerText = '🔥 Most Popular';
+      card.appendChild(tag);
+    } else if (currentSelectedPlan && currentSelectedPlan.price === plan.price && currentSelectedPlan.category === plan.category) {
+      const tag = document.createElement('div');
+      tag.className = 'plan-tag tag-selected';
+      tag.innerText = '✓ Selected';
+      card.appendChild(tag);
+    }
+    // Validity text
+    let validityText = '';
+    if (plan.days === 0) validityText = 'NA';
+    else if (plan.days < 1) validityText = (plan.days * 24) + ' hours';
+    else validityText = plan.days + ' Days';
+    // Build HTML
+    card.innerHTML += `
+      <div class="plan-top">
+        <div class="plan-radio"></div>
+        <div class="plan-price">₹${plan.price}</div>
+        <div class="plan-validity">
+          <div class="validity-days">${validityText}</div>
+          <div class="validity-label">Validity</div>
+        </div>
+      </div>
+      <div class="plan-chips">
+        <div class="chip">📶 ${plan.data}</div>
+        <div class="chip">📞 ${plan.calls}</div>
+        <div class="chip">💬 ${plan.sms}</div>
+        ${plan.extra ? `<div class="chip chip-benefit">✨ ${plan.extra}</div>` : ''}
+      </div>
+      <div class="cashback-box">
+        <div class="cb-left">
+          <div class="cb-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10.5 22L19.5 10.5H13L13 2Z" fill="white"/></svg></div>
+          <div><div class="cb-title">You earn cashback!</div><div class="cb-sub">⚡ Added to wallet instantly</div></div>
+        </div>
+        <div class="cb-amount">₹${plan.cashback}</div>
+      </div>
+    `;
+    if (currentSelectedPlan && currentSelectedPlan.price === plan.price && currentSelectedPlan.category === plan.category) {
+      const radio = card.querySelector('.plan-radio');
+      radio.innerHTML = '<svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="white"/></svg>';
+    }
+    card.addEventListener('click', () => {
+      // Clear selection
+      document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      document.querySelectorAll('.plan-radio').forEach(r => r.innerHTML = '');
+      card.querySelector('.plan-radio').innerHTML = '<svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="white"/></svg>';
+      // Remove any selected tag
+      document.querySelectorAll('.plan-tag.tag-selected').forEach(t => t.remove());
+      const popTag = card.querySelector('.plan-tag.tag-popular');
+      if (popTag) popTag.remove();
+      const tag = document.createElement('div');
+      tag.className = 'plan-tag tag-selected';
+      tag.innerText = '✓ Selected';
+      card.prepend(tag);
+      currentSelectedPlan = { operator: selectedOperator, category: plan.category, ...plan };
+      document.getElementById('proceedBtn').innerHTML = `Proceed to Pay ₹${plan.price}`;
+    });
+    container.appendChild(card);
+  });
+}
+
+// Search input handler
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  currentSearchTerm = e.target.value;
+  renderPlans();
+});
+
+// Proceed button
+document.getElementById('proceedBtn').addEventListener('click', () => {
+  if (!currentSelectedPlan) {
+    alert('Please select a plan first!');
+    return;
+  }
+  sessionStorage.setItem('selectedPlan', JSON.stringify(currentSelectedPlan));
+  sessionStorage.setItem('rechargeNumber', selectedNumber);
+  sessionStorage.setItem('rechargeOperator', selectedOperator);
+  sessionStorage.setItem('rechargeCircle', selectedCircle);
+  window.location.href = 'payment.html';
+});
+
+// Initial render
+renderTabs();
+renderPlans();
+</script>
+
+</body>
+</html>

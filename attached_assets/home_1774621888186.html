@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BillEase — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1159073302707788" crossorigin="anonymous"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#060D1F;min-height:100vh;padding-bottom:90px;color:white;}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(6,13,31,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.07);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.nav-logo-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1B5EED,#082478);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(27,94,237,0.4);}
+.nav-logo-text{font-family:'Sora',sans-serif;font-size:18px;font-weight:900;color:white;}
+.nav-logo-text span{color:#60A5FA;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.notif-btn{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.logout-btn{width:36px;height:36px;border-radius:10px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;}
+.logout-btn:hover{background:rgba(239,68,68,0.25);border-color:rgba(239,68,68,0.5);}
+.wallet-chip{background:rgba(27,94,237,0.2);border:1.5px solid rgba(27,94,237,0.4);border-radius:100px;padding:7px 14px;font-family:'Sora',sans-serif;font-size:12px;font-weight:700;color:#93C5FD;display:flex;align-items:center;gap:6px;text-decoration:none;}
+
+.body{padding:74px 14px 20px;}
+
+.greeting{margin-bottom:18px;}
+.greeting-name{font-family:'Sora',sans-serif;font-size:19px;font-weight:900;color:white;}
+.greeting-sub{font-size:12px;color:rgba(255,255,255,0.4);margin-top:3px;}
+
+.wallet-card{background:linear-gradient(135deg,#1B5EED,#082478);border-radius:22px;padding:20px;margin-bottom:20px;box-shadow:0 12px 40px rgba(27,94,237,0.4);position:relative;overflow:hidden;}
+.wallet-card::before{content:'';position:absolute;top:-60px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.06);}
+.wallet-card::after{content:'';position:absolute;bottom:-40px;left:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.wc-badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:4px 12px;font-size:10px;font-weight:700;color:white;display:inline-block;margin-bottom:14px;position:relative;z-index:1;}
+.wc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;position:relative;z-index:1;}
+.wc-label{font-size:10px;font-weight:700;color:rgba(255,255,255,0.55);margin-bottom:5px;letter-spacing:0.5px;}
+.wc-amount{font-family:'Sora',sans-serif;font-size:36px;font-weight:900;color:white;line-height:1;}
+.wc-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:5px;}
+.wc-add-btn{background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.25);border-radius:12px;padding:9px 14px;font-family:'Sora',sans-serif;font-size:11px;font-weight:700;color:white;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;border:none;}
+.wc-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;z-index:1;}
+.wc-action{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;text-decoration:none;transition:background 0.2s;}
+.wc-action:active{background:rgba(255,255,255,0.2);}
+.wc-action-text{font-family:'Sora',sans-serif;font-size:10px;font-weight:700;color:rgba(255,255,255,0.9);}
+
+.sec-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.sec-title{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:1.5px;}
+.sec-all{font-size:11px;color:#60A5FA;font-weight:600;text-decoration:none;}
+
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;}
+.service-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;text-decoration:none;transition:all 0.2s;}
+.service-card:active{transform:scale(0.95);background:rgba(255,255,255,0.1);}
+.service-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;}
+.service-name{font-family:'Sora',sans-serif;font-size:9px;font-weight:700;color:rgba(255,255,255,0.8);text-align:center;line-height:1.3;}
+.service-cb{background:rgba(27,94,237,0.25);border-radius:100px;padding:2px 8px;font-size:8px;font-weight:700;color:#93C5FD;}
+
+.scratch-banner{background:linear-gradient(135deg,#7C3AED,#4C1D95);border-radius:20px;padding:18px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 10px 32px rgba(124,58,237,0.35);}
+.scratch-banner::before{content:'';position:absolute;top:-30px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.07);}
+.scratch-left{}
+.scratch-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:900;color:white;margin-bottom:4px;}
+.scratch-sub{font-size:11px;color:rgba(255,255,255,0.7);}
+.scratch-btn{background:white;border-radius:12px;padding:10px 16px;font-family:'Sora',sans-serif;font-size:12px;font-weight:800;color:#7C3AED;white-space:nowrap;position:relative;z-index:1;border:none;cursor:pointer;}
+
+.refer-banner{background:linear-gradient(135deg,#F59E0B,#D97706);border-radius:20px;padding:18px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 10px 32px rgba(245,158,11,0.3);}
+.refer-banner::before{content:'';position:absolute;top:-30px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.08);}
+.refer-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:900;color:white;margin-bottom:4px;}
+.refer-sub{font-size:11px;color:rgba(255,255,255,0.8);}
+.refer-btn{background:white;border-radius:12px;padding:10px 16px;font-family:'Sora',sans-serif;font-size:12px;font-weight:800;color:#D97706;white-space:nowrap;position:relative;z-index:1;border:none;cursor:pointer;}
+
+.txn-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:14px;margin-bottom:20px;}
+.txn-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.txn-row:last-child{border-bottom:none;padding-bottom:0;}
+.txn-icon{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.txn-info{flex:1;}
+.txn-name{font-family:'Sora',sans-serif;font-size:12px;font-weight:700;color:white;}
+.txn-date{font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px;}
+.txn-amount{font-family:'Sora',sans-serif;font-size:13px;font-weight:800;}
+.debit{color:#F87171;}
+.credit{color:#4ADE80;}
+.empty-txn{text-align:center;padding:20px;color:rgba(255,255,255,0.4);font-size:12px;}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(6,13,31,0.98);border-top:1px solid rgba(255,255,255,0.08);padding:8px 0 18px;display:flex;z-index:999;backdrop-filter:blur(20px);}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;text-decoration:none;padding:4px;}
+.nav-label{font-family:'Sora',sans-serif;font-size:9.5px;font-weight:700;color:rgba(255,255,255,0.3);}
+.nav-item.active .nav-label{color:#60A5FA;}
+.nav-dot{width:4px;height:4px;border-radius:50%;background:#1B5EED;margin-top:1px;}
+
+.trust-section{margin-bottom:22px;}
+.trust-badges-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;}
+.trust-badge-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;}
+.trust-badge-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.trust-badge-title{font-family:'Sora',sans-serif;font-size:12px;font-weight:800;color:white;margin-bottom:3px;}
+.trust-badge-sub{font-size:10px;color:rgba(255,255,255,0.4);line-height:1.4;}
+
+/* Notification Modal (Bottom Sheet) */
+.notif-sheet{display:none;position:fixed;bottom:0;left:0;right:0;background:#0F172A;border-radius:24px 24px 0 0;z-index:2000;animation:slideUp 0.3s ease;padding:20px;max-height:70vh;overflow-y:auto;border-top:1px solid rgba(255,255,255,0.1);}
+.notif-sheet.show{display:block;}
+.notif-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.1);}
+.notif-title{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;color:white;}
+.notif-close{background:rgba(255,255,255,0.1);border:none;border-radius:20px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:white;}
+.notif-item{background:rgba(255,255,255,0.05);border-radius:12px;padding:12px;margin-bottom:10px;}
+.notif-item-title{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:#60A5FA;margin-bottom:4px;}
+.notif-item-msg{font-size:12px;color:rgba(255,255,255,0.7);line-height:1.4;}
+.notif-item-time{font-size:10px;color:rgba(255,255,255,0.3);margin-top:6px;}
+.empty-notif{text-align:center;padding:30px;color:rgba(255,255,255,0.4);}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:1999;}
+.overlay.show{display:block;}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="home.html" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13.5 2L5 13.5H11L10.5 22L19 10.5H13L13.5 2Z" fill="white"/></svg>
+    </div>
+    <div class="nav-logo-text">Bill<span>Ease</span></div>
+  </a>
+  <div class="nav-right">
+    <div class="notif-btn" id="notifBtn" aria-label="Notifications">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <!-- Logout Button (new) -->
+    <div class="logout-btn" id="logoutBtn" aria-label="Logout">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="rgba(255,255,255,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <a href="wallet.html" class="wallet-chip" id="walletChip">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="#93C5FD" stroke-width="2"/><path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2Z" stroke="#93C5FD" stroke-width="2"/><circle cx="16" cy="14" r="2" fill="#93C5FD"/></svg>
+      <span id="walletBalanceDisplay">₹0.00</span>
+    </a>
+  </div>
+</nav>
+
+<div class="body">
+  <div class="greeting">
+    <div class="greeting-name" id="greetName">Welcome! 👋</div>
+    <div class="greeting-sub">Ready to recharge & earn cashback today?</div>
+  </div>
+
+  <div class="wallet-card">
+    <div class="wc-badge">⚡ Up to ₹10 Cashback on every recharge!</div>
+    <div class="wc-top">
+      <div>
+        <div class="wc-label">WALLET BALANCE</div>
+        <div class="wc-amount" id="balanceAmount">₹0.00</div>
+        <div class="wc-sub" id="totalEarnedDisplay">Total earned: ₹0.00</div>
+      </div>
+      <button class="wc-add-btn" id="addMoneyBtn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+        Add Money
+      </button>
+    </div>
+    <div class="wc-actions">
+      <a href="recharge.html" class="wc-action">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3" stroke="white" stroke-width="2"/><path d="M9 18h6" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="wc-action-text">Recharge</span>
+      </a>
+      <a href="earn.html" class="wc-action">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10.5 22L19.5 10.5H13L13 2Z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span class="wc-action-text">Earn</span>
+      </a>
+      <a href="history.html" class="wc-action">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="white" stroke-width="2"/><path d="M14 2v6h6M16 13H8M16 17H8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="wc-action-text">History</span>
+      </a>
+      <a href="profile.html" class="wc-action">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="white" stroke-width="2"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="wc-action-text">Profile</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="sec-header"><div class="sec-title">OUR SERVICES</div></div>
+  <div class="services-grid">
+    <!-- Mobile Recharge: working -->
+    <a href="recharge.html" class="service-card" data-service="mobile">
+      <div class="service-icon" style="background:rgba(27,94,237,0.2);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3" fill="#60A5FA"/><rect x="7" y="4" width="10" height="13" rx="1" fill="#060D1F"/><circle cx="12" cy="19.5" r="1" fill="#60A5FA"/></svg>
+      </div>
+      <div class="service-name">Mobile Recharge</div>
+      <div class="service-cb">Up to ₹10</div>
+    </a>
+    <!-- Other services: coming soon -->
+    <div class="service-card" data-service="dth">
+      <div class="service-icon" style="background:rgba(245,158,11,0.15);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="2" y="9" width="20" height="11" rx="2" fill="#F59E0B"/><path d="M7 6c1.3-1.3 3-2 5-2s3.7.7 5 2" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/><path d="M9.5 8c.6-.6 1.5-1 2.5-1s1.9.4 2.5 1" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="14.5" r="1.5" fill="white"/></svg>
+      </div>
+      <div class="service-name">DTH Recharge</div>
+      <div class="service-cb">Up to ₹10</div>
+    </div>
+    <div class="service-card" data-service="electricity">
+      <div class="service-icon" style="background:rgba(251,191,36,0.15);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#FCD34D"/><path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z" fill="white"/></svg>
+      </div>
+      <div class="service-name">Electricity</div>
+      <div class="service-cb">Up to ₹5</div>
+    </div>
+    <div class="service-card" data-service="broadband">
+      <div class="service-icon" style="background:rgba(59,130,246,0.15);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="2" y="14" width="20" height="7" rx="2" fill="#3B82F6"/><path d="M5.5 11c1.8-1.8 4.2-3 6.5-3s4.7 1.2 6.5 3" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/><path d="M8 8.5C9.3 7.3 10.6 6.5 12 6.5s2.7.8 4 2" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.5" fill="white"/></svg>
+      </div>
+      <div class="service-name">Broadband</div>
+      <div class="service-cb">Up to ₹5</div>
+    </div>
+    <div class="service-card" data-service="gas">
+      <div class="service-icon" style="background:rgba(239,68,68,0.15);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="7" y="7" width="10" height="13" rx="5" fill="#EF4444"/><rect x="9" y="3" width="6" height="5" rx="1.5" fill="#DC2626"/><path d="M10 13c0 1.1.9 2 2 2" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="service-name">Gas Cylinder</div>
+      <div class="service-cb">Up to ₹3</div>
+    </div>
+    <div class="service-card" data-service="water">
+      <div class="service-icon" style="background:rgba(14,165,233,0.15);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 9.5 5 14a7 7 0 0 0 14 0C19 9.5 12 2 12 2z" fill="#0EA5E9"/><path d="M9 16c0 1.7 1.3 3 3 3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="service-name">Water Bill</div>
+      <div class="service-cb">Up to ₹3</div>
+    </div>
+    <div class="service-card" data-service="fastag">
+      <div class="service-icon" style="background:rgba(16,185,129,0.15);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="10" rx="2" fill="#10B981"/><path d="M6 12h5" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M15 10l2 2-2 2" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="12" r="1.5" fill="white"/></svg>
+      </div>
+      <div class="service-name">FASTag</div>
+      <div class="service-cb">Up to ₹3</div>
+    </div>
+    <div class="service-card" data-service="more">
+      <div class="service-icon" style="background:rgba(139,92,246,0.15);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#8B5CF6"/><circle cx="8" cy="12" r="1.5" fill="white"/><circle cx="12" cy="12" r="1.5" fill="white"/><circle cx="16" cy="12" r="1.5" fill="white"/></svg>
+      </div>
+      <div class="service-name">More Services</div>
+      <div class="service-cb">& more</div>
+    </div>
+  </div>
+
+  <div class="scratch-banner">
+    <div class="scratch-left">
+      <div class="scratch-title">🎁 Scratch Card Waiting!</div>
+      <div class="scratch-sub">Click to unlock exciting rewards</div>
+    </div>
+    <button class="scratch-btn" id="scratchBtn">Scratch Now</button>
+  </div>
+
+  <div class="refer-banner">
+    <div>
+      <div class="refer-title">👥 Refer & Earn ₹10!</div>
+      <div class="refer-sub">Invite friends, earn on every recharge</div>
+    </div>
+    <button class="refer-btn" id="referBtn">Invite Now</button>
+  </div>
+
+  <div class="sec-header"><div class="sec-title">SECURITY & TRUST</div></div>
+  <div class="trust-section">
+    <div class="trust-badges-row">
+      <div class="trust-badge-card"><div class="trust-badge-icon" style="background:rgba(27,94,237,0.2);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="#60A5FA" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/></svg></div><div><div class="trust-badge-title">256-bit SSL</div><div class="trust-badge-sub">End-to-end encrypted</div></div></div>
+      <div class="trust-badge-card"><div class="trust-badge-icon" style="background:rgba(16,185,129,0.15);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.25C16.5 22.15 20 17.25 20 12V6l-8-4z" stroke="#4ADE80" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="trust-badge-title">RBI Regulated</div><div class="trust-badge-sub">Fully compliant</div></div></div>
+      <div class="trust-badge-card"><div class="trust-badge-icon" style="background:rgba(245,158,11,0.15);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="#FCD34D" stroke-width="2"/><path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2Z" stroke="#FCD34D" stroke-width="2"/><circle cx="16" cy="14" r="2" fill="#FCD34D"/></svg></div><div><div class="trust-badge-title">Razorpay</div><div class="trust-badge-sub">Secure payments</div></div></div>
+      <div class="trust-badge-card"><div class="trust-badge-icon" style="background:rgba(139,92,246,0.15);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#A78BFA" stroke-width="2"/><path d="M12 8v4l3 3" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/></svg></div><div><div class="trust-badge-title">24/7 Support</div><div class="trust-badge-sub">Always available</div></div></div>
+    </div>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-title">RECENT TRANSACTIONS</div>
+    <a href="history.html" class="sec-all">See All</a>
+  </div>
+  <div class="txn-card" id="txnContainer">
+    <div class="empty-txn">No transactions yet. Start by adding money or recharging!</div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="home.html" class="nav-item active">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="rgba(27,94,237,0.3)" stroke="#60A5FA" stroke-width="2"/></svg>
+    <span class="nav-label" style="color:#60A5FA;">Home</span>
+    <div class="nav-dot"></div>
+  </a>
+  <a href="recharge.html" class="nav-item">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><path d="M9 18h6" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="nav-label">Recharge</span>
+  </a>
+  <a href="earn.html" class="nav-item">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10.5 22L19.5 10.5H13L13 2Z" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span class="nav-label">Earn</span>
+  </a>
+  <a href="history.html" class="nav-item">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><path d="M14 2v6h6M16 13H8M16 17H8" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="nav-label">History</span>
+  </a>
+  <a href="profile.html" class="nav-item">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="nav-label">Profile</span>
+  </a>
+</nav>
+
+<!-- Notification Modal -->
+<div class="overlay" id="notifOverlay"></div>
+<div class="notif-sheet" id="notifSheet">
+  <div class="notif-header">
+    <div class="notif-title">🔔 Notifications</div>
+    <button class="notif-close" id="closeNotif">✕</button>
+  </div>
+  <div id="notifList"></div>
+</div>
+
+<script>
+// ---------- Load user data from localStorage ----------
+let balance = parseFloat(localStorage.getItem('billease_balance')) || 0;
+let totalEarned = parseFloat(localStorage.getItem('billease_totalEarned')) || 0;
+let transactions = JSON.parse(localStorage.getItem('billease_transactions')) || [];
+
+function saveToLocalStorage() {
+  localStorage.setItem('billease_balance', balance);
+  localStorage.setItem('billease_totalEarned', totalEarned);
+  localStorage.setItem('billease_transactions', JSON.stringify(transactions));
+}
+
+function updateBalanceUI() {
+  document.getElementById('balanceAmount').innerText = `₹${balance.toFixed(2)}`;
+  document.getElementById('walletBalanceDisplay').innerText = `₹${balance.toFixed(2)}`;
+  document.getElementById('totalEarnedDisplay').innerText = `Total earned: ₹${totalEarned.toFixed(2)}`;
+  saveToLocalStorage();
+}
+
+function addTransaction(name, amount, type) {
+  const txn = {
+    name: name,
+    amount: amount,
+    type: type, // 'credit' or 'debit'
+    date: new Date().toLocaleString()
+  };
+  transactions.unshift(txn);
+  if (transactions.length > 20) transactions.pop();
+  saveToLocalStorage();
+  renderTransactions();
+}
+
+function renderTransactions() {
+  const container = document.getElementById('txnContainer');
+  if (!container) return;
+  if (transactions.length === 0) {
+    container.innerHTML = '<div class="empty-txn">No transactions yet. Start by adding money or recharging!</div>';
+    return;
+  }
+  let html = '';
+  transactions.forEach(txn => {
+    const amountClass = txn.type === 'credit' ? 'credit' : 'debit';
+    const sign = txn.type === 'credit' ? '+' : '-';
+    const iconColor = txn.type === 'credit' ? '#4ADE80' : '#ED1C24';
+    const iconBg = txn.type === 'credit' ? 'rgba(74,222,128,0.12)' : 'rgba(237,28,36,0.15)';
+    html += `
+      <div class="txn-row">
+        <div class="txn-icon" style="background:${iconBg};">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10.5 22L19.5 10.5H13L13 2Z" fill="${iconColor}"/></svg>
+        </div>
+        <div class="txn-info">
+          <div class="txn-name">${escapeHtml(txn.name)}</div>
+          <div class="txn-date">${txn.date}</div>
+        </div>
+        <div class="txn-amount ${amountClass}">${sign}₹${txn.amount.toFixed(2)}</div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>]/g, function(m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    return m;
+  });
+}
+
+// ---------- Add Money ----------
+document.getElementById('addMoneyBtn')?.addEventListener('click', () => {
+  let amount = prompt('Enter amount to add (₹):', '100');
+  if (amount && !isNaN(parseFloat(amount)) && parseFloat(amount) > 0) {
+    amount = parseFloat(amount);
+    balance += amount;
+    updateBalanceUI();
+    addTransaction('Money Added', amount, 'credit');
+    alert(`₹${amount.toFixed(2)} added successfully! New balance: ₹${balance.toFixed(2)}`);
+  } else if (amount !== null) {
+    alert('Please enter a valid positive amount.');
+  }
+});
+
+// ---------- Scratch Card: Redirect to Earn page ----------
+document.getElementById('scratchBtn')?.addEventListener('click', () => {
+  window.location.href = "earn.html";
+});
+
+// ---------- Referral ----------
+document.getElementById('referBtn')?.addEventListener('click', () => {
+  const referralLink = 'https://billease.app/ref/' + Math.random().toString(36).substring(2, 8);
+  navigator.clipboard.writeText(referralLink).then(() => {
+    alert('Referral link copied to clipboard!\nShare with friends and earn ₹10 per successful recharge.');
+  }).catch(() => {
+    alert(`Share this referral link: ${referralLink}`);
+  });
+});
+
+// ---------- Greeting with stored name ----------
+const hour = new Date().getHours();
+let greet = hour < 12 ? 'Good Morning' : hour < 17 ? 'Good Afternoon' : 'Good Evening';
+let storedName = localStorage.getItem('billease_name') || '';
+let displayName = storedName ? ', ' + storedName.split(' ')[0] : '';
+document.getElementById('greetName').textContent = greet + displayName + '! 👋';
+
+// ---------- Service Cards: Only Mobile Recharge works, others show "Coming Soon" ----------
+document.querySelectorAll('.service-card').forEach(card => {
+  const serviceName = card.querySelector('.service-name')?.innerText.toLowerCase();
+  // If it's "Mobile Recharge", keep link (already an <a> tag)
+  if (serviceName === 'mobile recharge') return;
+  // Otherwise, replace with clickable div that shows coming soon
+  card.addEventListener('click', (e) => {
+    e.preventDefault();
+    alert('🚧 Coming Soon! This feature will be available in the next update.');
+  });
+  // Also remove href attribute if it's a link (but our non-mobile ones are divs, so safe)
+});
+
+// ---------- Notification System ----------
+// Sample notifications (can be stored in localStorage and updated by admin)
+let notifications = [
+  { title: "🎉 New Offer!", message: "Get extra ₹5 cashback on all recharges above ₹200! Limited period.", time: "2 hours ago" },
+  { title: "⚡ Scratch Card Alert", message: "You have 2 unopened scratch cards. Earn up to ₹0.50 each!", time: "Yesterday" },
+  { title: "👥 Referral Bonus", message: "Refer a friend and get ₹10 when they recharge. Unlimited earnings!", time: "2 days ago" }
+];
+
+// Function to render notifications
+function renderNotifications() {
+  const container = document.getElementById('notifList');
+  if (!container) return;
+  if (notifications.length === 0) {
+    container.innerHTML = '<div class="empty-notif">No new notifications</div>';
+    return;
+  }
+  let html = '';
+  notifications.forEach(notif => {
+    html += `
+      <div class="notif-item">
+        <div class="notif-item-title">${escapeHtml(notif.title)}</div>
+        <div class="notif-item-msg">${escapeHtml(notif.message)}</div>
+        <div class="notif-item-time">${escapeHtml(notif.time)}</div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+// Show/hide notification sheet
+const notifBtn = document.getElementById('notifBtn');
+const notifSheet = document.getElementById('notifSheet');
+const notifOverlay = document.getElementById('notifOverlay');
+const closeNotif = document.getElementById('closeNotif');
+
+function openNotifications() {
+  renderNotifications();
+  notifSheet.classList.add('show');
+  notifOverlay.classList.add('show');
+}
+
+function closeNotifications() {
+  notifSheet.classList.remove('show');
+  notifOverlay.classList.remove('show');
+}
+
+notifBtn.addEventListener('click', openNotifications);
+closeNotif.addEventListener('click', closeNotifications);
+notifOverlay.addEventListener('click', closeNotifications);
+
+// ---------- LOGOUT FUNCTIONALITY ----------
+const logoutBtn = document.getElementById('logoutBtn');
+logoutBtn.addEventListener('click', () => {
+  // Clear all user-related localStorage data
+  localStorage.removeItem('billease_balance');
+  localStorage.removeItem('billease_totalEarned');
+  localStorage.removeItem('billease_transactions');
+  localStorage.removeItem('billease_name');
+  localStorage.removeItem('billease_notifications');
+  // Optional: clear any other custom keys if needed
+  // Redirect to login page
+  window.location.href = 'login.html';
+});
+
+// ---------- Update UI on load ----------
+updateBalanceUI();
+renderTransactions();
+
+// Load notifications from storage if any
+function loadNotificationsFromStorage() {
+  const stored = localStorage.getItem('billease_notifications');
+  if (stored) {
+    try {
+      notifications = JSON.parse(stored);
+    } catch(e) {}
+  }
+}
+loadNotificationsFromStorage();
+</script>
+</body>
+</html>

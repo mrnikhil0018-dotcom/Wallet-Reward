@@ -91,6 +91,40 @@ Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used b
 
 Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
 
+### `artifacts/mobile` (`@workspace/mobile`)
+
+BillEase — full-featured mobile recharge/bill-payment app built with Expo SDK 54 + Expo Router.
+
+**Tech Stack:**
+- Expo SDK 54, Expo Router v6 (file-based routing)
+- React Native + TypeScript
+- Fonts: Sora (headings) + Inter (body) via `@expo-google-fonts`
+- Icons: `@expo/vector-icons` (Feather, MaterialCommunityIcons)
+- State: Custom AppContext with AsyncStorage persistence
+- Animations: React Native Animated + expo-haptics
+- Gradients: expo-linear-gradient
+- Tabs: expo-glass-effect (Liquid Glass on iOS 26+), BlurView classic tabs fallback
+
+**Theme:** Dark blue — bg `#060D1F`, primary `#1B5EED`, dark blue `#082478`, accent `#60A5FA`, success `#10B981`
+
+**Screens Implemented:**
+- Splash screen with animated logo and gradient orbs
+- Login/OTP (phone + 6-digit OTP flow)
+- Home tab (wallet card, quick services, offers carousel, recent activity)
+- Recharge tab (mobile/DTH/electricity/broadband, operator selector, quick amounts)
+- Earn tab (scratch cards, daily check-in calendar, refer & earn)
+- Wallet tab (balance card, add/withdraw modals, transaction list)
+- Profile tab (edit profile, menu groups, logout)
+- Recharge flow: Plans → Payment → Processing (animated) → Success
+- Transaction History (filter tabs)
+- Legal pages: Help Center, Contact, Report Issue, Terms, Privacy, About, FAQs, Refund Policy
+
+**Key Files:**
+- `app/_layout.tsx` — root layout with all Stack routes
+- `app/(tabs)/_layout.tsx` — tab navigation (NativeTabs or BlurView tabs)
+- `context/AppContext.tsx` — global state (wallet, transactions, scratch cards, check-in)
+- `constants/colors.ts` — design system tokens
+
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
